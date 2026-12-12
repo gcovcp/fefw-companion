@@ -6,6 +6,7 @@
     "weapons": ["Lance", "Axe"],
     "requirements": "Lance B, Heavy Armor C",
     "mastery": "A preencher conforme desbloqueio",
+    "growths": { "HP": 15, "Str": 10, "Mag": 0, "Dex": 5, "Spd": -5, "Lck": 0, "Def": 15, "Res": 0 },
     "routes": ["all"],
     "notes": "Cavalaria pesada; verificar requisito específico de selo ou exame."
   },
@@ -16,6 +17,7 @@
     "weapons": ["Lance", "Sword"],
     "requirements": "Lance B, Riding C",
     "mastery": "A preencher conforme desbloqueio",
+    "growths": { "HP": 10, "Str": 10, "Mag": 0, "Dex": 10, "Spd": 10, "Lck": 5, "Def": 5, "Res": 0 },
     "routes": ["all"],
     "notes": "Alta mobilidade ofensiva."
   },
@@ -26,6 +28,7 @@
     "weapons": ["Faith", "Reason"],
     "requirements": "Faith A, Reason B",
     "mastery": "A preencher",
+    "growths": { "HP": 5, "Str": 0, "Mag": 15, "Dex": 10, "Spd": 10, "Lck": 10, "Def": 0, "Res": 15 },
     "routes": ["theodora", "leda"],
     "notes": "Classe avançada de suporte/magia."
   }

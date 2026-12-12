@@ -1,5 +1,5 @@
 import { loadData } from '../data-loader.js';
-import { matchesRoute } from '../state.js';
+import { matchesRoute, isTracked, toggleTracked } from '../state.js';
 
 export async function renderClassesView(container) {
   const classes = await loadData('classes.json');
@@ -18,10 +18,12 @@ export async function renderClassesView(container) {
         <option value="Divine">Divine</option>
       </select>
     </div>
+    <div id="classes-summary" class="status-summary"></div>
     <div id="classes-grid" class="grid-cards"></div>
   `;
 
   const grid = container.querySelector('#classes-grid');
+  const summary = container.querySelector('#classes-summary');
 
   function updateList() {
     const filtered = classes.filter((cls) => {
@@ -34,24 +36,44 @@ export async function renderClassesView(container) {
       return true;
     });
 
+    const masteredCount = filtered.filter((c) => isTracked('class', c.id)).length;
+    summary.textContent = `${filtered.length} classe(s) • ${masteredCount} dominada(s) nesta rota`;
+
     if (!filtered.length) {
       grid.innerHTML = `<div class="empty-state">Nenhuma classe encontrada para os filtros selecionados.</div>`;
       return;
     }
 
-    grid.innerHTML = filtered.map((cls) => `
-      <article class="card">
-        <div class="card-header">
-          <h2 class="card-title">${cls.name}</h2>
-          <span class="badge">${cls.tier}</span>
-        </div>
-        <div class="meta-row"><strong>Armas:</strong> ${cls.weapons.join(', ')}</div>
-        <div class="meta-row"><strong>Requisitos:</strong> ${cls.requirements}</div>
-        <div class="meta-row"><strong>Mastery:</strong> ${cls.mastery}</div>
-        ${cls.notes ? `<div class="meta-row">${cls.notes}</div>` : ''}
-      </article>
-    `).join('');
+    grid.innerHTML = filtered.map((cls) => {
+      const done = isTracked('class', cls.id);
+      const weaponPills = cls.weapons.map((w) => `<span class="pill">${w}</span>`).join('');
+
+      return `
+        <article class="card ${done ? 'is-done' : ''}">
+          <div class="card-header">
+            <h2 class="card-title">${cls.name}</h2>
+            <span class="badge">${cls.tier}</span>
+          </div>
+          <div class="pill-list">${weaponPills}</div>
+          <div class="meta-row"><strong>Requisitos:</strong> ${cls.requirements}</div>
+          <div class="meta-row"><strong>Mastery:</strong> ${cls.mastery}</div>
+          ${cls.notes ? `<div class="meta-row">${cls.notes}</div>` : ''}
+          <div class="card-footer">
+            <button type="button" class="track-btn ${done ? 'active' : ''}" data-id="${cls.id}">
+              ${done ? '✓ Mastered' : 'Marcar Mastery'}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
   }
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.track-btn');
+    if (!btn) return;
+    toggleTracked('class', btn.dataset.id);
+    updateList();
+  });
 
   container.querySelector('#class-search').addEventListener('input', (e) => {
     searchTerm = e.target.value.toLowerCase().trim();

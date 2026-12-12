@@ -6,14 +6,14 @@
     "personalSkill": "A preencher",
     "diadem": "A preencher",
     "growths": {
-      "HP": "50%",
-      "Str": "45%",
-      "Mag": "25%",
-      "Dex": "45%",
-      "Spd": "50%",
-      "Lck": "40%",
-      "Def": "35%",
-      "Res": "30%"
+      "HP": 50,
+      "Str": 45,
+      "Mag": 25,
+      "Dex": 45,
+      "Spd": 50,
+      "Lck": 40,
+      "Def": 35,
+      "Res": 30
     },
     "notes": "Protagonista / líder de rota."
   },
@@ -24,14 +24,14 @@
     "personalSkill": "A preencher",
     "diadem": "A preencher",
     "growths": {
-      "HP": "55%",
-      "Str": "50%",
-      "Mag": "20%",
-      "Dex": "40%",
-      "Spd": "40%",
-      "Lck": "35%",
-      "Def": "45%",
-      "Res": "25%"
+      "HP": 55,
+      "Str": 50,
+      "Mag": 20,
+      "Dex": 40,
+      "Spd": 40,
+      "Lck": 35,
+      "Def": 45,
+      "Res": 25
     },
     "notes": "Notas de build e certificação."
   }

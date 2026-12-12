@@ -1,4 +1,4 @@
-import { getSelectedRoute, setSelectedRoute } from './state.js';
+import { getSelectedRoute, setSelectedRoute, applyRouteTheme } from './state.js';
 import { renderClassesView } from './views/classes-view.js';
 import { renderCharactersView } from './views/characters-view.js';
 import { renderRavenView } from './views/raven-view.js';
@@ -33,8 +33,11 @@ async function renderCurrentView() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const initialRoute = getSelectedRoute();
+  applyRouteTheme(initialRoute);
+
   const routeSelector = document.getElementById('route-selector');
-  routeSelector.value = getSelectedRoute();
+  routeSelector.value = initialRoute;
 
   routeSelector.addEventListener('change', (e) => {
     setSelectedRoute(e.target.value);
