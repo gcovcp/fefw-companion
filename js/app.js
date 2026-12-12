@@ -21,6 +21,14 @@ function updateActiveNav(viewName) {
   });
 }
 
+function updateRouteSwitcherUI(activeRoute) {
+  document.querySelectorAll('#route-pills .route-pill').forEach((pill) => {
+    const isActive = pill.dataset.route === activeRoute;
+    pill.classList.toggle('active', isActive);
+    pill.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
 async function renderCurrentView() {
   const viewName = getCurrentViewName();
   const container = document.getElementById('app-content');
@@ -43,15 +51,23 @@ function refreshActiveRouteProgress() {
 document.addEventListener('DOMContentLoaded', () => {
   const initialRoute = getSelectedRoute();
   applyRouteTheme(initialRoute);
+  updateRouteSwitcherUI(initialRoute);
 
-  const routeSelector = document.getElementById('route-selector');
-  routeSelector.value = initialRoute;
+  const routePills = document.getElementById('route-pills');
+  if (routePills) {
+    routePills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.route-pill');
+      if (!btn) return;
+      const nextRoute = btn.dataset.route;
+      if (nextRoute === getSelectedRoute()) return;
+      setSelectedRoute(nextRoute);
+    });
+  }
 
-  routeSelector.addEventListener('change', (e) => {
-    setSelectedRoute(e.target.value);
+  window.addEventListener('routechange', (e) => {
+    updateRouteSwitcherUI(e.detail?.route || getSelectedRoute());
+    renderCurrentView();
   });
-
-  window.addEventListener('routechange', renderCurrentView);
   window.addEventListener('hashchange', renderCurrentView);
   window.addEventListener('progresschange', refreshActiveRouteProgress);
 
