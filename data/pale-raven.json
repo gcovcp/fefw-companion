@@ -4,8 +4,8 @@
     "routes": ["all"],
     "conversations": [
       {
-        "prompt": "Exemplo de tema / pergunta em Dagsion",
-        "bestAnswer": "Resposta ótima para maximizar support com a Eshmel"
+        "prompt": "Sample topic / question at Dagsion",
+        "bestAnswer": "Optimal dialogue reply to maximize Support with Eshmel"
       }
     ]
   },
@@ -14,8 +14,8 @@
     "routes": ["theodora"],
     "conversations": [
       {
-        "prompt": "Exemplo de diálogo específico da rota",
-        "bestAnswer": "Resposta ótima"
+        "prompt": "Sample route-specific dialogue prompt",
+        "bestAnswer": "Optimal response"
       }
     ]
   }

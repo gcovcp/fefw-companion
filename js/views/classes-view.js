@@ -1,6 +1,7 @@
 import { loadData } from '../data-loader.js';
 import { matchesRoute, isTracked, toggleTracked } from '../state.js';
 import {
+  RADAR_STATS,
   UI_ICONS,
   WEAPON_FILTER_OPTIONS,
   getWeaponIconByKey,
@@ -12,45 +13,44 @@ import { renderRouteProgress } from '../ui/route-progress.js';
 import { showToast } from '../ui/toast.js';
 
 const TIER_ORDER = ['Beginner', 'Specialist', 'Advanced', 'Master', 'Divine'];
-const STAT_ORDER = ['HP', 'Str', 'Mag', 'Dex', 'Spd', 'Lck', 'Def', 'Res'];
 
 const TIER_META = {
   Beginner: {
     label: 'Beginner',
-    subtitle: "Tier 1 • Nível 5+ • Beginner's License"
+    subtitle: "Tier 1 • Level 5+ • Beginner's License"
   },
   Specialist: {
     label: 'Specialist',
-    subtitle: 'Tier 2 • Renome Nv. 4 (~Nv. 20) • Specialty License'
+    subtitle: 'Tier 2 • Renown Lv. 4 (~Lv. 20) • Specialty License'
   },
   Advanced: {
     label: 'Advanced',
-    subtitle: 'Tier 3 • Renome Nv. 8 (~Nv. 35) • Licenças Avançadas & Rotas'
+    subtitle: 'Tier 3 • Renown Lv. 8 (~Lv. 35) • Advanced & Route Unlocks'
   },
   Master: {
     label: 'Master',
-    subtitle: 'Tier 4 • Parte 3 (~Nv. 45+) • Master License & Templos'
+    subtitle: 'Tier 4 • Part 3 (~Lv. 45+) • Master License & Temples'
   },
   Divine: {
     label: 'Divine',
-    subtitle: 'Tier 5 • Parte 3 • Templo do Diadema & Relíquias Únicas'
+    subtitle: 'Tier 5 • Part 3 • Temple of the Diadem & Unique Relics'
   }
 };
 
 const ROUTE_NAME_MAP = {
-  all: 'Todas as Rotas',
-  cai: 'Rota de Cai',
-  dietrich: 'Rota de Dietrich',
-  theodora: 'Rota de Theodora',
-  leda: 'Rota de Leda'
+  all: 'All Routes',
+  cai: "Cai's Path",
+  dietrich: "Dietrich's Path",
+  theodora: "Theodora's Path",
+  leda: "Leda's Path"
 };
 
 function getGrowthSum(growths = {}) {
-  return STAT_ORDER.reduce((acc, s) => acc + (Number(growths[s]) || 0), 0);
+  return RADAR_STATS.reduce((acc, s) => acc + (Number(growths[s]) || 0), 0);
 }
 
 function renderTopGrowthChips(growths = {}) {
-  const entries = STAT_ORDER
+  const entries = RADAR_STATS
     .map((stat) => ({ stat, val: Number(growths[stat]) || 0 }))
     .filter((item) => item.val !== 0)
     .sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
@@ -67,7 +67,7 @@ function renderTopGrowthChips(growths = {}) {
   return `
     <div class="growth-chips-row">
       <div class="growth-chips">${chipsHtml}</div>
-      <span class="growth-sum-pill" title="Soma dos modificadores de crescimento">Σ ${sum >= 0 ? `+${sum}%` : `${sum}%`}</span>
+      <span class="growth-sum-pill" title="Total class growth modifiers">Σ ${sum >= 0 ? `+${sum}%` : `${sum}%`}</span>
     </div>
   `;
 }
@@ -122,10 +122,10 @@ function renderClassCard(cls) {
       <div class="card-footer card-footer-split">
         <button type="button" class="inspect-btn" data-inspect-id="${cls.id}">
           <span class="btn-svg-icon" aria-hidden="true">${UI_ICONS.inspect}</span>
-          <span>Detalhes</span>
+          <span>Details</span>
         </button>
         <button type="button" class="track-btn ${done ? 'active' : ''}" data-id="${cls.id}">
-          ${done ? '✓ Mastered' : 'Marcar Mastery'}
+          ${done ? '✓ Mastered' : 'Mark Mastered'}
         </button>
       </div>
     </article>
@@ -141,7 +141,7 @@ function renderClassModalContent(cls, done) {
     .map((r) => `<span class="modal-route-chip">${ROUTE_NAME_MAP[r] || r}</span>`)
     .join('');
 
-  const growthBars = STAT_ORDER.map((stat) => {
+  const growthBars = RADAR_STATS.map((stat) => {
     const val = Number(cls.growths?.[stat]) || 0;
     const width = Math.min(100, Math.round((Math.abs(val) / 30) * 100));
     const clsName = val > 0 ? 'is-pos' : val < 0 ? 'is-neg' : 'is-zero';
@@ -165,23 +165,23 @@ function renderClassModalContent(cls, done) {
           ${renderClassArchetypeCrest(cls.movement, cls.tier, cls.weapons)}
           <div class="class-title-group">
             <h2 id="modal-class-title" class="modal-title">${cls.name}</h2>
-            <span class="class-movement">${cls.movement || 'Classe'} • ${cls.tier}</span>
+            <span class="class-movement">${cls.movement || 'Class'} • ${cls.tier}</span>
           </div>
         </div>
-        <button type="button" class="modal-close-btn" data-close-modal aria-label="Fechar detalhes">
+        <button type="button" class="modal-close-btn" data-close-modal aria-label="Close details">
           ${UI_ICONS.close}
         </button>
       </div>
 
       <div class="modal-body">
         <div class="modal-section">
-          <div class="modal-section-label">Armas &amp; Proficiências</div>
+          <div class="modal-section-label">Weapons &amp; Proficiencies</div>
           <div class="pill-list">${weaponPills}</div>
         </div>
 
         <div class="modal-section">
           <div class="modal-section-label">
-            <span>Modificadores de Crescimento</span>
+            <span>Class Growth Modifiers</span>
             <span class="growth-sum-pill">Total Σ ${sum >= 0 ? `+${sum}%` : `${sum}%`}</span>
           </div>
           <div class="modal-growth-grid">${growthBars}</div>
@@ -191,7 +191,7 @@ function renderClassModalContent(cls, done) {
           <div class="mastery-plaque">
             <span class="plaque-icon plaque-icon-gold" aria-hidden="true">${UI_ICONS.laurel}</span>
             <div class="plaque-content">
-              <span class="plaque-label">Recompensa de Mastery</span>
+              <span class="plaque-label">Mastery Reward</span>
               <span class="plaque-title">${mastery.name}</span>
               ${mastery.desc ? `<span class="plaque-desc">${mastery.desc}</span>` : ''}
             </div>
@@ -200,7 +200,7 @@ function renderClassModalContent(cls, done) {
           <div class="info-plaque">
             <span class="plaque-icon" aria-hidden="true">${UI_ICONS.scroll}</span>
             <div class="plaque-content">
-              <span class="plaque-label">Requisitos de Certificação</span>
+              <span class="plaque-label">Certification Requirements</span>
               <span class="plaque-title">${cls.requirements}</span>
             </div>
           </div>
@@ -208,20 +208,20 @@ function renderClassModalContent(cls, done) {
 
         ${cls.notes ? `
           <div class="modal-notes-box">
-            <strong>Notas Táticas &amp; Desbloqueio:</strong> ${cls.notes}
+            <strong>Tactical Notes &amp; Unlock:</strong> ${cls.notes}
           </div>
         ` : ''}
 
         <div class="modal-routes-row">
-          <span class="modal-routes-label">Disponibilidade:</span>
+          <span class="modal-routes-label">Availability:</span>
           ${routeBadges}
         </div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="inspect-btn" data-close-modal>Fechar</button>
+        <button type="button" class="inspect-btn" data-close-modal>Close</button>
         <button type="button" class="track-btn ${done ? 'active' : ''}" data-modal-track-id="${cls.id}">
-          ${done ? '✓ Mastered' : 'Marcar Mastery'}
+          ${done ? '✓ Mastered' : 'Mark Mastered'}
         </button>
       </div>
     </div>
@@ -239,9 +239,9 @@ export async function renderClassesView(container) {
   container.innerHTML = `
     <div class="route-progress-slot"></div>
 
-    <div id="tier-tabs" class="tier-tabs" role="tablist" aria-label="Separadores por nível de classe">
+    <div id="tier-tabs" class="tier-tabs" role="tablist" aria-label="Class tier tabs">
       <button type="button" class="tier-tab active" role="tab" aria-selected="true" data-tier="all">
-        <span class="tier-tab-label">Todas</span>
+        <span class="tier-tab-label">All</span>
         <span class="tier-tab-count" data-tier-count="all">0</span>
       </button>
       ${TIER_ORDER.map((tier) => `
@@ -263,18 +263,18 @@ export async function renderClassesView(container) {
         <input
           type="search"
           id="class-search"
-          placeholder="Pesquisar classe, arma, requisito, templo ou mastery..."
+          placeholder="Search class, weapon, requirement, temple, or mastery..."
         />
-        <div class="segmented-control" id="status-filter" role="group" aria-label="Filtrar por estado">
-          <button type="button" class="seg-btn active" data-status="all">Todas</button>
-          <button type="button" class="seg-btn" data-status="pending">Pendentes</button>
+        <div class="segmented-control" id="status-filter" role="group" aria-label="Filter by status">
+          <button type="button" class="seg-btn active" data-status="all">All</button>
+          <button type="button" class="seg-btn" data-status="pending">Pending</button>
           <button type="button" class="seg-btn" data-status="done">Mastered</button>
         </div>
       </div>
 
-      <div class="weapon-filter-bar" id="weapon-filter-bar" role="group" aria-label="Filtrar por arma ou proficiência">
+      <div class="weapon-filter-bar" id="weapon-filter-bar" role="group" aria-label="Filter by weapon or proficiency">
         <button type="button" class="weapon-filter-chip active" data-weapon-filter="all">
-          <span>Todas as Armas</span>
+          <span>All Weapons</span>
         </button>
         ${WEAPON_FILTER_OPTIONS.map((opt) => `
           <button type="button" class="weapon-filter-chip" data-weapon-filter="${opt.key}">
@@ -323,10 +323,10 @@ export async function renderClassesView(container) {
     const nowDone = toggleTracked('class', classId);
 
     showToast({
-      title: nowDone ? 'Classe Dominada' : 'Mastery Removida',
+      title: nowDone ? 'Class Mastered' : 'Mastery Removed',
       message: nowDone
-        ? `${className} marcada como Mastered.`
-        : `${className} desmarcada de Mastered.`,
+        ? `${className} marked as Mastered.`
+        : `${className} unmarked from Mastered.`,
       tone: nowDone ? 'success' : 'neutral'
     });
 
@@ -392,11 +392,11 @@ export async function renderClassesView(container) {
       : filteredAllTiers.filter((cls) => cls.tier === selectedTier);
 
     const masteredCount = visible.filter((c) => isTracked('class', c.id)).length;
-    const scopeLabel = selectedTier === 'all' ? 'em todos os níveis' : `no nível ${selectedTier}`;
-    summary.textContent = `${visible.length} classe(s) ${scopeLabel} • ${masteredCount} dominada(s) nesta rota`;
+    const scopeLabel = selectedTier === 'all' ? 'across all tiers' : `in ${selectedTier} tier`;
+    summary.textContent = `${visible.length} class${visible.length === 1 ? '' : 'es'} ${scopeLabel} • ${masteredCount} mastered on this route`;
 
     if (!visible.length) {
-      sectionsEl.innerHTML = `<div class="empty-state">Nenhuma classe encontrada para os filtros selecionados.</div>`;
+      sectionsEl.innerHTML = `<div class="empty-state">No classes match the selected filters.</div>`;
       return;
     }
 
@@ -411,13 +411,13 @@ export async function renderClassesView(container) {
       const tierKey = tier.toLowerCase();
 
       return `
-        <section class="tier-section tier-section-${tierKey}" aria-label="Classes de nível ${meta.label}">
+        <section class="tier-section tier-section-${tierKey}" aria-label="${meta.label} tier classes">
           <header class="tier-section-header">
             <div class="tier-section-heading">
               <h2 class="tier-section-title">${meta.label}</h2>
               ${meta.subtitle ? `<span class="tier-section-subtitle">${meta.subtitle}</span>` : ''}
             </div>
-            <span class="tier-section-badge">${tierMastered}/${tierClasses.length} dominadas</span>
+            <span class="tier-section-badge">${tierMastered}/${tierClasses.length} mastered</span>
           </header>
           <div class="grid-cards">
             ${tierClasses.map(renderClassCard).join('')}

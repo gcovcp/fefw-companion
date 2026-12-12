@@ -2,37 +2,701 @@
   {
     "id": "cai",
     "name": "Cai",
-    "routes": ["all"],
-    "personalSkill": "A preencher",
-    "diadem": "A preencher",
-    "growths": {
-      "HP": 50,
-      "Str": 45,
-      "Mag": 25,
-      "Dex": 45,
-      "Spd": 50,
-      "Lck": 40,
-      "Def": 35,
-      "Res": 30
-    },
-    "notes": "Protagonista / líder de rota."
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "personalSkill": "Brio (Mov +1; Overblaze: Mov +2)",
+    "diadem": "Diadem of the Apostle / Diadem of Duality",
+    "growths": { "HP": 45, "Str": 45, "Mag": 40, "Dex": 45, "Spd": 45, "Lck": 40, "Def": 35, "Res": 35, "Cha": 40 },
+    "notes": "Flame Lord of Ribeira Winds. Balanced hybrid protagonist with exceptional map mobility."
   },
   {
     "id": "dietrich",
     "name": "Dietrich",
-    "routes": ["dietrich", "all"],
-    "personalSkill": "A preencher",
-    "diadem": "A preencher",
-    "growths": {
-      "HP": 55,
-      "Str": 50,
-      "Mag": 20,
-      "Dex": 40,
-      "Spd": 40,
-      "Lck": 35,
-      "Def": 45,
-      "Res": 25
-    },
-    "notes": "Notas de build e certificação."
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "personalSkill": "Moving Shadow (Combat Art & agile sword mastery)",
+    "diadem": "Diadem of the Endless",
+    "growths": { "HP": 50, "Str": 45, "Mag": 30, "Dex": 60, "Spd": 50, "Lck": 50, "Def": 40, "Res": 30, "Cha": 60 },
+    "notes": "Flame Lord of House Lamine and wielder of the Relic Answerer. Highest total personal growth (415%)."
+  },
+  {
+    "id": "theodora",
+    "name": "Theodora",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "personalSkill": "Royal Resolve (Frontline resilience & battalion synergy)",
+    "diadem": "None",
+    "growths": { "HP": 70, "Str": 50, "Mag": 30, "Dex": 40, "Spd": 40, "Lck": 30, "Def": 40, "Res": 30, "Cha": 50 },
+    "notes": "Flame Lord of Megaira's Beacon and Queen of Saramis. Highest personal HP growth in the game (70%)."
+  },
+  {
+    "id": "leda",
+    "name": "Leda",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "personalSkill": "Rose of Caelus (Graceful evasion & performance utility)",
+    "diadem": "Diadem of the Earth",
+    "growths": { "HP": 40, "Str": 35, "Mag": 35, "Dex": 50, "Spd": 65, "Lck": 25, "Def": 30, "Res": 35, "Cha": 55 },
+    "notes": "Flame Lord of Rose Tempest and inheritor of the vihuela Obsidian. Tied for highest Speed growth (65%)."
+  },
+  {
+    "id": "eshmel",
+    "name": "Eshmel",
+    "faction": "Salvation Arc",
+    "routes": ["all"],
+    "personalSkill": "Light of Salvation",
+    "diadem": "Fortuna's Covenant",
+    "growths": { "HP": 50, "Str": 45, "Mag": 45, "Dex": 45, "Spd": 45, "Lck": 40, "Def": 35, "Res": 35, "Cha": 50 },
+    "notes": "Overarching protagonist linked to Fortuna, Goddess of Fayte. High all-around hybrid growths."
+  },
+  {
+    "id": "tialla",
+    "name": "Tialla",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "personalSkill": "Tactician's Wit (Range +1 to support combat arts)",
+    "diadem": "None",
+    "growths": { "HP": 30, "Str": 25, "Mag": 45, "Dex": 40, "Spd": 35, "Lck": 50, "Def": 20, "Res": 40, "Cha": 45 },
+    "notes": "Starting core member on Cai's Path. Excels in extended-range magical and tactical support."
+  },
+  {
+    "id": "peter",
+    "name": "Peter",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "personalSkill": "Steady Aim (Range +1 when attacking with a bow combat art)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 35, "Mag": 20, "Dex": 60, "Spd": 45, "Lck": 35, "Def": 30, "Res": 25, "Cha": 30 },
+    "notes": "Starting core member on Cai's Path. Natural sniper with elite 60% Dexterity growth."
+  },
+  {
+    "id": "ultand",
+    "name": "Ultand",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "personalSkill": "Patch Up (Restores HP to adjacent allies after their combat)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 40, "Mag": 40, "Dex": 40, "Spd": 35, "Lck": 55, "Def": 35, "Res": 45, "Cha": 50 },
+    "notes": "Starting core member on Cai's Path. High-growth hybrid healer/frontline support (385% total)."
+  },
+  {
+    "id": "guzran",
+    "name": "Guzran",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "personalSkill": "Hot-Headed (Grants Hit +10, Avo +10, or Crit +10 in combat)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 45, "Mag": 20, "Dex": 45, "Spd": 50, "Lck": 45, "Def": 35, "Res": 20, "Cha": 30 },
+    "notes": "Free tutorial recruit on Cai's Path (Support 1, Renown 2 on cross-route)."
+  },
+  {
+    "id": "fabio",
+    "name": "Fabio",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "personalSkill": "Dark Calling (Inflicts Ddg -5 on adjacent foes)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 25, "Mag": 50, "Dex": 40, "Spd": 35, "Lck": 35, "Def": 30, "Res": 45, "Cha": 30 },
+    "notes": "Starting core member on Dietrich's Path. Reliable offensive mage with strong Mag and Res."
+  },
+  {
+    "id": "esmeralda",
+    "name": "Esmeralda",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "personalSkill": "Brawn (Reduces equipment Weight to 80%, rounded down per item)",
+    "diadem": "None",
+    "growths": { "HP": 55, "Str": 55, "Mag": 20, "Dex": 35, "Spd": 35, "Lck": 35, "Def": 45, "Res": 25, "Cha": 30 },
+    "notes": "Starting core member on Dietrich's Path. Heavy-hitting bruiser who handles heavy weapons effortlessly."
+  },
+  {
+    "id": "mikaela",
+    "name": "Mikaela",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "personalSkill": "Veteran's Mettle (Hit +10 vs adjacent foe; Redblade's Will: 30% Atk +3)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 45, "Mag": 30, "Dex": 35, "Spd": 40, "Lck": 30, "Def": 40, "Res": 25, "Cha": 40 },
+    "notes": "Starting core member on Dietrich's Path. Dependable close-quarters fighter."
+  },
+  {
+    "id": "yang-jie",
+    "name": "Yang Jie",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "personalSkill": "Monkly Havoc (Recovers HP after defeating a foe)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 35, "Mag": 40, "Dex": 35, "Spd": 35, "Lck": 40, "Def": 30, "Res": 40, "Cha": 25 },
+    "notes": "Free tutorial recruit on Dietrich's Path. Great fit for War Monk or hybrid brawling classes."
+  },
+  {
+    "id": "gaitz",
+    "name": "Gaitz",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "personalSkill": "Brave Assist (Grants Def +3 to adjacent allies)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 50, "Mag": 20, "Dex": 45, "Spd": 40, "Lck": 40, "Def": 45, "Res": 25, "Cha": 45 },
+    "notes": "Exclusive path recruit on Dietrich's Path. Sturdy frontline anchor with strong Str and Def."
+  },
+  {
+    "id": "bonaventure",
+    "name": "Bonaventure",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "personalSkill": "Flamekeeper (Underworld Flame immunity; Lv. 35 Additional Intel+: Hit +20 to adjacent allies)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 35, "Mag": 45, "Dex": 50, "Spd": 40, "Lck": 35, "Def": 30, "Res": 40, "Cha": 40 },
+    "notes": "Path-locked starting tactician on Theodora's Path. Flexible sword/magic hybrid."
+  },
+  {
+    "id": "tobias",
+    "name": "Tobias",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "personalSkill": "Power Arts (+3 Combat Art dmg; Lv. 20/35 All-Out Attack: 1.3x–1.5x Combat Art dmg)",
+    "diadem": "None",
+    "growths": { "HP": 55, "Str": 60, "Mag": 15, "Dex": 30, "Spd": 25, "Lck": 40, "Def": 45, "Res": 20, "Cha": 35 },
+    "notes": "Path-locked heavy hitter on Theodora's Path. Devastating one-shot Combat Art potential."
+  },
+  {
+    "id": "lysander",
+    "name": "Lysander",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "personalSkill": "Accelerate (Grants momentum/stat bonuses after defeating foes)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 40, "Mag": 25, "Dex": 35, "Spd": 50, "Lck": 30, "Def": 40, "Res": 25, "Cha": 30 },
+    "notes": "Core Saraminian recruit on Theodora's Path. Natural fit for mobile classes like Dragoon."
+  },
+  {
+    "id": "lilian",
+    "name": "Lilian",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "personalSkill": "Safety First / Upper Hand (Hit bonus when uncountered; damage bonus on 100% Hit)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 35, "Mag": 30, "Dex": 55, "Spd": 40, "Lck": 50, "Def": 30, "Res": 35, "Cha": 25 },
+    "notes": "Precision marksman on Theodora's Path with high Dex (55%) and Luck (50%)."
+  },
+  {
+    "id": "sofia",
+    "name": "Sofia",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "personalSkill": "Healing Knowledge (+10 HP restored with healing magic, scaling range)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 30, "Mag": 45, "Dex": 40, "Spd": 30, "Lck": 30, "Def": 25, "Res": 40, "Cha": 40 },
+    "notes": "Early/tutorial recruit on Theodora's Path. Dedicated White Magic specialist."
+  },
+  {
+    "id": "buccar",
+    "name": "Buccar",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "personalSkill": "Guardian's Duty (Reduces incoming damage to 90% when attacked)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 50, "Mag": 20, "Dex": 40, "Spd": 25, "Lck": 30, "Def": 45, "Res": 20, "Cha": 35 },
+    "notes": "Starting core defender on Leda's Path. Reliable physical tank for armor or melee classes."
+  },
+  {
+    "id": "sirocco",
+    "name": "Sirocco",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "personalSkill": "Goddess's Favor (Restores 5 HP after combat)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 40, "Mag": 40, "Dex": 50, "Spd": 45, "Lck": 50, "Def": 35, "Res": 35, "Cha": 45 },
+    "notes": "Core Rose Tempest unit with impressive balanced 380% total growth."
+  },
+  {
+    "id": "mu",
+    "name": "Mu",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "personalSkill": "Signs of Growth (+20% to all personal stat growth rates)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 50, "Mag": 25, "Dex": 50, "Spd": 50, "Lck": 30, "Def": 40, "Res": 30, "Cha": 40 },
+    "notes": "Rose Tempest trainee (shown with Signs of Growth +20% active; raw base total is 185%)."
+  },
+  {
+    "id": "olympia",
+    "name": "Olympia",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "personalSkill": "Competitive Zeal (Crit +10 when equipped with magic)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 35, "Mag": 50, "Dex": 35, "Spd": 35, "Lck": 40, "Def": 30, "Res": 40, "Cha": 40 },
+    "notes": "Core Rose Tempest offensive caster with strong 50% Magic growth."
+  },
+  {
+    "id": "catania",
+    "name": "Catania",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "personalSkill": "Punishing Squall (If AS ≥ foe's AS +3, grants Hit +20 during combat)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 35, "Mag": 35, "Dex": 50, "Spd": 55, "Lck": 40, "Def": 30, "Res": 35, "Cha": 45 },
+    "notes": "Free tutorial recruit on Leda's Path. Fast, accurate striker suited to agile classes."
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "faction": "Temple Patron",
+    "routes": ["all"],
+    "personalSkill": "Blinking Star (Shld +5 during combat against undead foes)",
+    "diadem": "Patron Blessing",
+    "growths": { "HP": 35, "Str": 65, "Mag": 35, "Dex": 25, "Spd": 25, "Lck": 55, "Def": 60, "Res": 35, "Cha": 65 },
+    "notes": "Temple Patron (War Monk unlock). Towering 400% total growth with 65% Str and 60% Def."
+  },
+  {
+    "id": "smyrnos",
+    "name": "Smyrnos",
+    "faction": "Temple Patron",
+    "routes": ["all"],
+    "personalSkill": "Arcane Wisdom (Chance to reduce magic cost to 0 when casting)",
+    "diadem": "Patron Blessing",
+    "growths": { "HP": 35, "Str": 20, "Mag": 65, "Dex": 35, "Spd": 35, "Lck": 45, "Def": 35, "Res": 65, "Cha": 65 },
+    "notes": "Temple Patron (High Savant unlock). Premier caster with 65% Mag, 65% Res, and 65% Cha."
+  },
+  {
+    "id": "mars",
+    "name": "Mars",
+    "faction": "Temple Patron",
+    "routes": ["all"],
+    "personalSkill": "Warrior's Eyes (Avo +20 vs foes 2 or more spaces away)",
+    "diadem": "Patron Blessing",
+    "growths": { "HP": 65, "Str": 65, "Mag": 10, "Dex": 45, "Spd": 25, "Lck": 45, "Def": 60, "Res": 30, "Cha": 55 },
+    "notes": "Temple Patron (Swordmaster unlock). Physical powerhouse with 65% HP, 65% Str, and 60% Def."
+  },
+  {
+    "id": "jurah",
+    "name": "Jurah",
+    "faction": "Temple Patron",
+    "routes": ["all"],
+    "personalSkill": "Earthly Barrier (Grants Shld and Ddg bonuses to adjacent allies)",
+    "diadem": "Patron Blessing",
+    "growths": { "HP": 45, "Str": 25, "Mag": 55, "Dex": 35, "Spd": 35, "Lck": 40, "Def": 35, "Res": 65, "Cha": 65 },
+    "notes": "Temple Patron (Valkyrium unlock). Elite magical support with 65% Res and 65% Cha."
+  },
+  {
+    "id": "kalla",
+    "name": "Kalla",
+    "faction": "Temple Patron",
+    "routes": ["all"],
+    "personalSkill": "Earth's Precision (Patron marksman synergy)",
+    "diadem": "Diadem of the Earth (Atk +7 proc)",
+    "growths": { "HP": 55, "Str": 50, "Mag": 25, "Dex": 70, "Spd": 50, "Lck": 40, "Def": 35, "Res": 30, "Cha": 45 },
+    "notes": "Temple Patron (Bow Knight unlock). Unmatched 70% Dexterity growth and 400% total."
+  },
+  {
+    "id": "credna",
+    "name": "Credna",
+    "faction": "Temple Patron",
+    "routes": ["all"],
+    "personalSkill": "Augur's Conviction (Gauntlet & White Magic boons)",
+    "diadem": "Diadem of the Augur (Hit +100 proc)",
+    "growths": { "HP": 65, "Str": 45, "Mag": 25, "Dex": 40, "Spd": 55, "Lck": 45, "Def": 35, "Res": 35, "Cha": 55 },
+    "notes": "Temple Patron (Great Knight unlock). Fast 65% HP / 55% Spd juggernaut (400% total)."
+  },
+  {
+    "id": "talimun",
+    "name": "Talimun",
+    "faction": "Major Clan Leader",
+    "routes": ["all"],
+    "personalSkill": "Swashbuckler's Luck (Lck +3; Overblaze: Lck +5 to unit and all allies)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 40, "Mag": 45, "Dex": 45, "Spd": 40, "Lck": 60, "Def": 35, "Res": 40, "Cha": 50 },
+    "notes": "Major clan leader with elite 400% total growth and highest Luck growth (60%)."
+  },
+  {
+    "id": "anatolia",
+    "name": "Anatolia",
+    "faction": "Salvation Arc",
+    "routes": ["all"],
+    "personalSkill": "Celestial Flow",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 35, "Mag": 50, "Dex": 45, "Spd": 50, "Lck": 40, "Def": 35, "Res": 40, "Cha": 50 },
+    "notes": "High-tier agile caster/hybrid (385% total) with natural synergy for The Godhand."
+  },
+  {
+    "id": "orchel",
+    "name": "Orchel",
+    "faction": "Major Clan Leader",
+    "routes": ["all"],
+    "personalSkill": "Solid and Sturdy (Def +5; Overblaze: Def +5, Dex +10. Armored; no cavalry/flying)",
+    "diadem": "None",
+    "growths": { "HP": 30, "Str": 60, "Mag": 45, "Dex": 20, "Spd": 10, "Lck": 20, "Def": 60, "Res": 60, "Cha": 60 },
+    "notes": "Unbreakable dual-tank with 60% Str, 60% Def, 60% Res, and 60% Cha."
+  },
+  {
+    "id": "bertrand",
+    "name": "Bertrand",
+    "faction": "Major Clan Leader",
+    "routes": ["all"],
+    "personalSkill": "Requiem Style (5% chance to force a follow-up regardless of AS; 10% in Overblaze)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 55, "Mag": 15, "Dex": 50, "Spd": 45, "Lck": 30, "Def": 45, "Res": 20, "Cha": 50 },
+    "notes": "Master physical duelist; mentor for Troubadour unlock on Cai's Path."
+  },
+  {
+    "id": "seteth",
+    "name": "Seteth",
+    "faction": "Salvation Arc",
+    "routes": ["all"],
+    "personalSkill": "Ready for Battle (50% chance to strike first in first enemy-phase combat)",
+    "diadem": "Crest of Cichol",
+    "growths": { "HP": 45, "Str": 45, "Mag": 30, "Dex": 45, "Spd": 40, "Lck": 30, "Def": 40, "Res": 35, "Cha": 50 },
+    "notes": "Returning veteran tactician with balanced physical stats and high Charm (50%)."
+  },
+  {
+    "id": "ninae",
+    "name": "Ninae",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Spirits' Voice (Hit/Avo +10 during combat if foe uses magic)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 45, "Mag": 35, "Dex": 45, "Spd": 35, "Lck": 50, "Def": 35, "Res": 45, "Cha": 40 },
+    "notes": "Anti-mage specialist with high total growth (375%) and strong Resistance."
+  },
+  {
+    "id": "alexandra",
+    "name": "Alexandra",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Silver Maiden (Hit/Avo +5 for each adjacent ally)",
+    "diadem": "None",
+    "growths": { "HP": 30, "Str": 35, "Mag": 35, "Dex": 45, "Spd": 55, "Lck": 50, "Def": 30, "Res": 40, "Cha": 50 },
+    "notes": "Formation dodge-tank with 55% Speed, 50% Luck, and 50% Charm (370% total)."
+  },
+  {
+    "id": "ursula",
+    "name": "Ursula",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Management Skills (Grants convoy storage access to unit and allies within 2 spaces)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 35, "Mag": 35, "Dex": 50, "Spd": 50, "Lck": 40, "Def": 35, "Res": 30, "Cha": 45 },
+    "notes": "High utility skirmisher with mobile convoy support and 50% Spd / 50% Dex."
+  },
+  {
+    "id": "hong-hua",
+    "name": "Hong Hua",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Zhu Ming (Hit +10 when equipped with magic)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 30, "Mag": 45, "Dex": 45, "Spd": 45, "Lck": 30, "Def": 30, "Res": 45, "Cha": 40 },
+    "notes": "Fast, accurate spellcaster with balanced 45% Mag, Spd, Dex, and Res."
+  },
+  {
+    "id": "centurio",
+    "name": "Centurio",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Sturdy Corundum (Takes half damage during first enemy-phase combat)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 45, "Mag": 25, "Dex": 50, "Spd": 40, "Lck": 30, "Def": 50, "Res": 30, "Cha": 30 },
+    "notes": "Elite bait-and-hold tank with 50% Def, 50% Dex, and built-in damage halving."
+  },
+  {
+    "id": "sha-lan",
+    "name": "Sha Lan",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Cooler Heads (Can cast assist magic after using Draw Back)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 30, "Mag": 45, "Dex": 50, "Spd": 35, "Lck": 35, "Def": 30, "Res": 45, "Cha": 40 },
+    "notes": "Unique tactical repositioner combining Draw Back with instant follow-up healing."
+  },
+  {
+    "id": "simon",
+    "name": "Simon",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Close Call (Lck% chance to survive a lethal hit with 1 HP when at 2+ HP)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 50, "Mag": 20, "Dex": 40, "Spd": 35, "Lck": 50, "Def": 40, "Res": 25, "Cha": 35 },
+    "notes": "Resilient physical fighter with innate Miracle synergy via 50% Luck growth."
+  },
+  {
+    "id": "creek",
+    "name": "Creek",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Steady Hands (If foe attacks first, grants AS +3 and Avo +10)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 50, "Mag": 15, "Dex": 50, "Spd": 60, "Lck": 30, "Def": 35, "Res": 20, "Cha": 35 },
+    "notes": "Blazing fast physical ace with 60% Spd, 50% Str, and 50% Dex."
+  },
+  {
+    "id": "jasmine",
+    "name": "Jasmine",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Expert Counter (Hit +20 when foe initiates combat)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 40, "Mag": 20, "Dex": 45, "Spd": 30, "Lck": 40, "Def": 45, "Res": 25, "Cha": 45 },
+    "notes": "Dependable enemy-phase bruiser with solid bulk and accuracy."
+  },
+  {
+    "id": "troy",
+    "name": "Troy",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Yun Shou (Hit +10 when equipped with gauntlets)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 45, "Mag": 45, "Dex": 40, "Spd": 50, "Lck": 30, "Def": 30, "Res": 30, "Cha": 30 },
+    "notes": "Fast hybrid brawler with equal 45% Str and Mag alongside 50% Speed."
+  },
+  {
+    "id": "halvin",
+    "name": "Halvin",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Adaptability (Hit +2 after each combat until end of map, max +30)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 35, "Mag": 30, "Dex": 60, "Spd": 45, "Lck": 40, "Def": 30, "Res": 25, "Cha": 35 },
+    "notes": "Scaling accuracy specialist with 60% Dexterity growth."
+  },
+  {
+    "id": "jester",
+    "name": "Jester",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Blink of an Eye (Def +3 until next phase after using Swap)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 35, "Mag": 15, "Dex": 45, "Spd": 60, "Lck": 40, "Def": 35, "Res": 25, "Cha": 40 },
+    "notes": "High-speed trickster (60% Spd) ideal for Rogue, Shadow Seeker, or flanking roles."
+  },
+  {
+    "id": "anna",
+    "name": "Anna",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Elephant Rush ([Cavalry] As Elephant Rider, +1 use to Staggering Blows)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 35, "Mag": 35, "Dex": 40, "Spd": 40, "Lck": 50, "Def": 30, "Res": 35, "Cha": 35 },
+    "notes": "Classic merchant recruit with unique Elephant Rider synergy and 50% Luck."
+  },
+  {
+    "id": "diego",
+    "name": "Diego",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Caretaker (5% chance adjacent allies cannot suffer follow-up attacks)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 40, "Mag": 20, "Dex": 60, "Spd": 45, "Lck": 35, "Def": 35, "Res": 20, "Cha": 30 },
+    "notes": "Sharp-eyed physical unit with 60% Dexterity and protective positioning utility."
+  },
+  {
+    "id": "loretta",
+    "name": "Loretta",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Steadfast (Grants Avoid bonus while HP ≥ 50%)",
+    "diadem": "None",
+    "growths": { "HP": 35, "Str": 35, "Mag": 35, "Dex": 40, "Spd": 55, "Lck": 30, "Def": 30, "Res": 40, "Cha": 30 },
+    "notes": "Agile dodge-skirmisher with 55% Speed and 40% Resistance."
+  },
+  {
+    "id": "nathan",
+    "name": "Nathan",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Headlong Rush (AS +3 and Hit +10 when initiating combat)",
+    "diadem": "None",
+    "growths": { "HP": 55, "Str": 60, "Mag": 15, "Dex": 60, "Spd": 25, "Lck": 25, "Def": 45, "Res": 15, "Cha": 30 },
+    "notes": "Player-phase heavy striker with 60% Strength and 60% Dexterity."
+  },
+  {
+    "id": "inyoni",
+    "name": "Inyoni",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Heavy-Bow User (Str +3 when equipped with a bow)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 50, "Mag": 20, "Dex": 40, "Spd": 35, "Lck": 40, "Def": 40, "Res": 30, "Cha": 30 },
+    "notes": "Hard-hitting archer with 50% Strength plus flat Str +3 bow bonus."
+  },
+  {
+    "id": "io",
+    "name": "Io",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "With My Steed ([Cavalry] Shld +3 and Ddg +30 when initiating combat)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 40, "Mag": 25, "Dex": 45, "Spd": 35, "Lck": 35, "Def": 40, "Res": 25, "Cha": 35 },
+    "notes": "Dedicated mounted specialist thriving in Light Cavalry, Bardinger, and Orichaldia."
+  },
+  {
+    "id": "nezha",
+    "name": "Nezha",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Quick Draw (50% chance for Atk +3 when initiating combat)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 45, "Mag": 25, "Dex": 50, "Spd": 45, "Lck": 30, "Def": 35, "Res": 25, "Cha": 25 },
+    "notes": "Consistent player-phase striker with 50% Dex and balanced Str/Spd."
+  },
+  {
+    "id": "noctula",
+    "name": "Noctula",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Warrior's Clarity (Avo +3 after combat until unit's next phase)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 45, "Mag": 20, "Dex": 40, "Spd": 45, "Lck": 35, "Def": 40, "Res": 20, "Cha": 30 },
+    "notes": "Early-accessible mercenary recruit with durable physical spreads."
+  },
+  {
+    "id": "nydine",
+    "name": "Nydine",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "At a Gallop (Mounted terrain mobility bonus)",
+    "diadem": "None",
+    "growths": { "HP": 45, "Str": 40, "Mag": 30, "Dex": 40, "Spd": 45, "Lck": 35, "Def": 30, "Res": 25, "Cha": 35 },
+    "notes": "Nimble cavalry recruit ideal for early scouting and mounted classes."
+  },
+  {
+    "id": "peppe",
+    "name": "Peppe",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Hunter's Snare",
+    "diadem": "None",
+    "growths": { "HP": 30, "Str": 30, "Mag": 25, "Dex": 45, "Spd": 60, "Lck": 45, "Def": 30, "Res": 30, "Cha": 30 },
+    "notes": "Ultra-fast skirmisher with 60% Speed and 45% Dex/Luck."
+  },
+  {
+    "id": "dante",
+    "name": "Dante",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Stage Directions (Grants Ddg +10 to allies within 2 spaces; Trigger % = ally Cha ÷ 2)",
+    "diadem": "None",
+    "growths": { "HP": 30, "Str": 30, "Mag": 45, "Dex": 40, "Spd": 40, "Lck": 45, "Def": 20, "Res": 40, "Cha": 30 },
+    "notes": "Supportive mage with aura dodge protection and solid 45% Mag / 45% Luck."
+  },
+  {
+    "id": "fianna",
+    "name": "Fianna",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Graceful Light (Lck% chance to reduce healing magic cost to 0)",
+    "diadem": "None",
+    "growths": { "HP": 30, "Str": 35, "Mag": 55, "Dex": 40, "Spd": 30, "Lck": 25, "Def": 20, "Res": 45, "Cha": 40 },
+    "notes": "High-Magic healer/nuker boasting 55% Magic and 45% Resistance."
+  },
+  {
+    "id": "tahonia",
+    "name": "Tahonia",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Python Technique (15% chance to force a follow-up with gauntlet combat arts)",
+    "diadem": "None",
+    "growths": { "HP": 65, "Str": 50, "Mag": 5, "Dex": 40, "Spd": 20, "Lck": 20, "Def": 45, "Res": 35, "Cha": 40 },
+    "notes": "Brawler juggernaut with 65% HP, 50% Str, and unusual 35% Res for a frontline tank."
+  },
+  {
+    "id": "benditz",
+    "name": "Benditz",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Wheeled Warrior ([Cavalry] Hit +20 as a Charioteer)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 35, "Mag": 20, "Dex": 50, "Spd": 35, "Lck": 30, "Def": 35, "Res": 25, "Cha": 35 },
+    "notes": "Dedicated Charioteer specialist with 50% HP and 50% Dexterity."
+  },
+  {
+    "id": "kiroc",
+    "name": "Kiroc",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Tyranny (Atk +3 and Crit +10 vs foes afflicted with a status effect)",
+    "diadem": "None",
+    "growths": { "HP": 55, "Str": 40, "Mag": 15, "Dex": 50, "Spd": 55, "Lck": 30, "Def": 30, "Res": 15, "Cha": 25 },
+    "notes": "Fast status-punisher with 55% HP, 55% Speed, and 50% Dexterity."
+  },
+  {
+    "id": "dadao",
+    "name": "Dadao",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "One Chance",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 55, "Mag": 20, "Dex": 35, "Spd": 30, "Lck": 25, "Def": 45, "Res": 20, "Cha": 30 },
+    "notes": "Heavy physical vanguard with 55% Strength, 50% HP, and 45% Defense."
+  },
+  {
+    "id": "nuzzuo",
+    "name": "Nuzzuo",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Har Hali Wisdom (Atk +3 when dealing effective damage)",
+    "diadem": "None",
+    "growths": { "HP": 50, "Str": 50, "Mag": 15, "Dex": 45, "Spd": 55, "Lck": 25, "Def": 20, "Res": 15, "Cha": 35 },
+    "notes": "Glass-cannon anti-armor/cavalry slayer with 55% Spd and 50% Str."
+  },
+  {
+    "id": "ludia",
+    "name": "Ludia",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Falcon (AS +3 when initiating combat)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 35, "Mag": 20, "Dex": 45, "Spd": 55, "Lck": 30, "Def": 30, "Res": 20, "Cha": 30 },
+    "notes": "Rapid player-phase flanker built to double reliably with 55% Speed + Falcon."
+  },
+  {
+    "id": "goliath",
+    "name": "Goliath",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Heavyweight Class (Bld +5; cannot certify into cavalry or flying classes)",
+    "diadem": "None",
+    "growths": { "HP": 55, "Str": 60, "Mag": 5, "Dex": 30, "Spd": 15, "Lck": 35, "Def": 50, "Res": 20, "Cha": 20 },
+    "notes": "Colossal infantry wall with 60% Strength, 55% HP, and 50% Defense."
+  },
+  {
+    "id": "klapka",
+    "name": "Klapka",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Spirit of Silver (Def% chance to gain Def +1 after combat until end of map, max +10)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 40, "Mag": 10, "Dex": 45, "Spd": 25, "Lck": 25, "Def": 50, "Res": 15, "Cha": 35 },
+    "notes": "Snowballing physical wall with 50% Defense growth and stacking Defense buffs."
+  },
+  {
+    "id": "zarcone",
+    "name": "Zarcone",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Hatchet Man (Hit +10 when equipped with an axe)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 30, "Mag": 20, "Dex": 60, "Spd": 35, "Lck": 30, "Def": 30, "Res": 25, "Cha": 15 },
+    "notes": "Precision axe fighter pairing 60% Dexterity with Hit +10 on axes."
+  },
+  {
+    "id": "aswan",
+    "name": "Aswan",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Princess of Arrows (Hit +20 when equipped with a bow)",
+    "diadem": "None",
+    "growths": { "HP": 40, "Str": 35, "Mag": 10, "Dex": 50, "Spd": 40, "Lck": 30, "Def": 30, "Res": 15, "Cha": 20 },
+    "notes": "Ultra-reliable archer with 50% Dexterity and Hit +20 on bows."
+  },
+  {
+    "id": "majide",
+    "name": "Majide",
+    "faction": "Recruit",
+    "routes": ["all"],
+    "personalSkill": "Hellbent Axe (Str +3 when equipped with an axe)",
+    "diadem": "None",
+    "growths": { "HP": 65, "Str": 50, "Mag": 15, "Dex": 30, "Spd": 20, "Lck": 25, "Def": 40, "Res": 10, "Cha": 5 },
+    "notes": "Early-recruited berserker archetype with massive 65% HP and 50% Strength."
   }
 ]

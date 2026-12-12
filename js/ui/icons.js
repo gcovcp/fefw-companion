@@ -191,20 +191,20 @@ function getArchetypeGlyph(movement = '', tier = '', weapons = []) {
       <circle cx="22" cy="20.5" r="2.4" fill="currentColor"/>
     `;
   }
-  if (m.includes('voador')) {
+  if (m.includes('flier') || m.includes('flying')) {
     return `
       <path d="M10.5 27.5C13 19.2 18.8 13.8 29.5 12C28 18.5 24 23.6 17.2 26.2L10.5 27.5Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M16 22.4L24.5 16.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
       <path d="M21 25.5L31.5 22.8" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round"/>
     `;
   }
-  if (m.includes('blindado')) {
+  if (m.includes('armored')) {
     return `
       <path d="M22 10.5L30.5 14V21.5C30.5 26.6 26.8 30.2 22 32C17.2 30.2 13.5 26.6 13.5 21.5V14L22 10.5Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M22 14.5V27.5M17 19.5H27" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     `;
   }
-  if (m.includes('cavalaria')) {
+  if (m.includes('cavalry')) {
     return `
       <path d="M14.5 28.5C12.2 25.2 12.2 19.6 14.8 15.6C16.7 12.7 19.2 11.2 22 11.2C24.8 11.2 27.3 12.7 29.2 15.6C31.8 19.6 31.8 25.2 29.5 28.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M13 28.5H17.2M26.8 28.5H31" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -324,7 +324,7 @@ export function renderCharacterCrest(name, routes = [], size = 'md') {
   const sizeClass = size === 'sm' ? 'char-crest char-crest-sm' : size === 'lg' ? 'char-crest char-crest-lg' : 'char-crest';
 
   return `
-    <span class="${sizeClass}" aria-hidden="true" title="Brasão de ${escapeHtml(name)}">
+    <span class="${sizeClass}" aria-hidden="true" title="${escapeHtml(name)}'s Crest">
       <svg viewBox="0 0 48 48" fill="none" style="color: ${palette.light}">
         <defs>
           <linearGradient id="${gradId}" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
@@ -362,12 +362,12 @@ export function renderCharacterCrest(name, routes = [], size = 'md') {
   `;
 }
 
-/* === Gráfico Radar SVG de 8 Atributos (Taxas de Crescimento) === */
-const RADAR_STATS = ['HP', 'Str', 'Mag', 'Dex', 'Spd', 'Lck', 'Def', 'Res'];
+/* === 9-Stat SVG Growth Radar Chart === */
+export const RADAR_STATS = ['HP', 'Str', 'Mag', 'Dex', 'Spd', 'Lck', 'Def', 'Res', 'Cha'];
 const RADAR_CX = 115;
-const RADAR_CY = 108;
-const RADAR_MAX_R = 72;
-const RADAR_MAX_VAL = 90;
+const RADAR_CY = 109;
+const RADAR_MAX_R = 71;
+const RADAR_MAX_VAL = 95;
 
 export function getRadarCoords(valuesMap) {
   return RADAR_STATS.map((stat, idx) => {
@@ -416,11 +416,11 @@ export function renderGrowthRadarSvg(baseGrowths, totalGrowths, palette) {
   const accentFill = palette?.primary || 'var(--accent)';
 
   const dotsSvg = totalCoords.map((pt) => (
-    `<circle class="radar-dot" data-radar-dot="${pt.stat}" cx="${pt.x}" cy="${pt.y}" r="3.1" fill="${accentStroke}" />`
+    `<circle class="radar-dot" data-radar-dot="${pt.stat}" cx="${pt.x}" cy="${pt.y}" r="3" fill="${accentStroke}" />`
   )).join('');
 
   return `
-    <svg class="growth-radar-svg" viewBox="0 0 230 216" role="img" aria-label="Gráfico radar de taxas de crescimento">
+    <svg class="growth-radar-svg" viewBox="0 0 230 218" role="img" aria-label="Growth rates radar chart">
       ${ringsSvg}
       ${spokesAndLabels}
       <polygon class="radar-poly-base" points="${coordsToPoints(baseCoords)}" />

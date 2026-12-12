@@ -1322,6 +1322,16 @@ input[type="search"]:focus {
   background: linear-gradient(90deg, rgba(244, 63, 94, 0.72), rgba(251, 113, 133, 0.88));
 }
 
+.unit-notes-strip {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  padding: 0.5rem 0.68rem;
+  border-radius: 6px;
+  background: rgba(10, 13, 21, 0.56);
+  border-left: 2px solid var(--unit-primary, var(--accent));
+}
+
 /* === Rodapé dos Cartões & Botões === */
 .card-footer {
   margin-top: auto;

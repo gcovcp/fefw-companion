@@ -1,11 +1,11 @@
 const ROUTE_KEY = 'fefw_selected_route';
 
 const ROUTE_LABELS = {
-  all: 'Todas as Rotas',
-  cai: 'Rota de Cai',
-  dietrich: 'Rota de Dietrich',
-  theodora: 'Rota de Theodora',
-  leda: 'Rota de Leda'
+  all: 'All Routes',
+  cai: "Cai's Path",
+  dietrich: "Dietrich's Path",
+  theodora: "Theodora's Path",
+  leda: "Leda's Path"
 };
 
 export function getSelectedRoute() {

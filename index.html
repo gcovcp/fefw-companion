@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FE: Fortune's Weave — Compêndio Tático</title>
+  <title>FE: Fortune's Weave — Tactical Compendium</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -45,16 +45,16 @@
         </span>
         <div class="brand-text">
           <h1>FE: Fortune's Weave</h1>
-          <span class="subtitle">Compêndio Tático &amp; Progresso de Campanha</span>
+          <span class="subtitle">Tactical Compendium &amp; Campaign Tracker</span>
         </div>
       </div>
 
-      <div class="route-switcher" role="group" aria-label="Selecionar rota ativa">
-        <span class="route-switcher-label">Rota</span>
+      <div class="route-switcher" role="group" aria-label="Select active route">
+        <span class="route-switcher-label">Route</span>
         <div class="route-pills" id="route-pills">
           <button type="button" class="route-pill" data-route="all" aria-pressed="false">
             <span class="route-dot route-dot-all" aria-hidden="true"></span>
-            <span>Todas</span>
+            <span>All</span>
           </button>
           <button type="button" class="route-pill" data-route="cai" aria-pressed="false">
             <span class="route-dot route-dot-cai" aria-hidden="true"></span>
@@ -76,21 +76,21 @@
       </div>
     </div>
 
-    <nav class="main-nav" aria-label="Navegação principal">
+    <nav class="main-nav" aria-label="Main navigation">
       <div class="container nav-links">
         <a href="#classes" class="nav-link" data-view="classes">
           <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
             <path d="M8 1.8L13.5 4.2V8.6C13.5 11.7 11.1 13.7 8 14.6C4.9 13.7 2.5 11.7 2.5 8.6V4.2L8 1.8Z" />
             <path d="M8 5V11.2M5.4 7.6H10.6" />
           </svg>
-          <span>Classes &amp; Certificações</span>
+          <span>Classes &amp; Certifications</span>
         </a>
         <a href="#characters" class="nav-link" data-view="characters">
           <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
             <circle cx="8" cy="5.2" r="2.6" />
             <path d="M3 13.8C3.5 10.9 5.5 9.4 8 9.4C10.5 9.4 12.5 10.9 13 13.8" stroke-linecap="round" />
           </svg>
-          <span>Unidades &amp; Simulador</span>
+          <span>Units &amp; Simulator</span>
         </a>
         <a href="#raven" class="nav-link" data-view="raven">
           <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -104,7 +104,7 @@
   </header>
 
   <main id="app-content" class="container main-content">
-    <p class="loading">A carregar dados táticos...</p>
+    <p class="loading">Loading tactical data...</p>
   </main>
 
   <div id="class-modal-root" class="modal-root" aria-hidden="true"></div>

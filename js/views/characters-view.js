@@ -1,6 +1,7 @@
 import { loadData } from '../data-loader.js';
 import { matchesRoute, isTracked, toggleTracked } from '../state.js';
 import {
+  RADAR_STATS,
   UI_ICONS,
   coordsToPoints,
   getRadarCoords,
@@ -12,7 +13,7 @@ import {
 import { renderRouteProgress } from '../ui/route-progress.js';
 import { showToast } from '../ui/toast.js';
 
-const STAT_ORDER = ['HP', 'Str', 'Mag', 'Dex', 'Spd', 'Lck', 'Def', 'Res'];
+const STAT_ORDER = RADAR_STATS;
 const TIER_ORDER = ['Beginner', 'Specialist', 'Advanced', 'Master', 'Divine'];
 
 const radarAnimState = new WeakMap();
@@ -30,11 +31,11 @@ function renderGroupedClassOptions(availableClasses, selectedId) {
 
 function formatRouteBadge(routes = []) {
   const labels = {
-    all: 'Todas',
-    cai: 'Cai',
-    dietrich: 'Dietrich',
-    theodora: 'Theodora',
-    leda: 'Leda'
+    all: 'Shared',
+    cai: "Cai's Path",
+    dietrich: "Dietrich's Path",
+    theodora: "Theodora's Path",
+    leda: "Leda's Path"
   };
   return routes.map((r) => labels[r] || r).join(' • ');
 }
@@ -124,7 +125,7 @@ function renderGrowthRow(stat, base, bonus) {
       <div
         class="growth-track"
         role="progressbar"
-        aria-label="Crescimento de ${stat}"
+        aria-label="${stat} growth rate"
         aria-valuemin="0"
         aria-valuemax="100"
         aria-valuenow="${total}"
@@ -143,7 +144,7 @@ function updateCardGrowthsInPlace(cardEl, char, simClass) {
 
   const legendEl = cardEl.querySelector('[data-growths-legend]');
   if (legendEl) {
-    legendEl.textContent = simClass ? `${simClass.name} (${simClass.tier})` : 'Valores base';
+    legendEl.textContent = simClass ? `${simClass.name} (${simClass.tier})` : 'Base values';
   }
 
   const totalBadge = cardEl.querySelector('[data-char-total-growth]');
@@ -203,11 +204,45 @@ export async function renderCharactersView(container) {
   ]);
 
   const availableClasses = classes.filter((c) => matchesRoute(c.routes));
-  const filtered = characters.filter((c) => matchesRoute(c.routes));
+  const routeCharacters = characters.filter((c) => matchesRoute(c.routes));
   const selectedClassByChar = new Map();
+
+  let searchTerm = '';
+  let statusFilter = 'all';
+  let sortBy = 'default';
 
   container.innerHTML = `
     <div class="route-progress-slot"></div>
+
+    <div class="filter-deck">
+      <div class="toolbar toolbar-compact">
+        <input
+          type="search"
+          id="unit-search"
+          placeholder="Search unit, faction, personal skill, or Diadem..."
+        />
+        <select id="unit-sort" aria-label="Sort units">
+          <option value="default">Sort: Roster Order</option>
+          <option value="total">Sort: Highest Total Growth</option>
+          <option value="name">Sort: Name (A–Z)</option>
+          <option value="HP">Sort: Highest HP</option>
+          <option value="Str">Sort: Highest Str</option>
+          <option value="Mag">Sort: Highest Mag</option>
+          <option value="Dex">Sort: Highest Dex</option>
+          <option value="Spd">Sort: Highest Spd</option>
+          <option value="Lck">Sort: Highest Lck</option>
+          <option value="Def">Sort: Highest Def</option>
+          <option value="Res">Sort: Highest Res</option>
+          <option value="Cha">Sort: Highest Cha</option>
+        </select>
+        <div class="segmented-control" id="unit-status-filter" role="group" aria-label="Filter by recruitment status">
+          <button type="button" class="seg-btn active" data-status="all">All</button>
+          <button type="button" class="seg-btn" data-status="pending">Unrecruited</button>
+          <button type="button" class="seg-btn" data-status="done">Recruited</button>
+        </div>
+      </div>
+    </div>
+
     <div id="characters-summary" class="status-summary"></div>
     <div id="characters-grid" class="grid-dossiers"></div>
   `;
@@ -215,21 +250,49 @@ export async function renderCharactersView(container) {
   const progressSlot = container.querySelector('.route-progress-slot');
   const summaryEl = container.querySelector('#characters-summary');
   const grid = container.querySelector('#characters-grid');
+  const statusBar = container.querySelector('#unit-status-filter');
 
-  function updateSummary() {
-    const recruitedCount = filtered.filter((c) => isTracked('char', c.id)).length;
-    summaryEl.textContent = `${filtered.length} unidade(s) • ${recruitedCount} recrutada(s) nesta rota`;
+  function getVisibleCharacters() {
+    const filtered = routeCharacters.filter((char) => {
+      if (statusFilter === 'done' && !isTracked('char', char.id)) return false;
+      if (statusFilter === 'pending' && isTracked('char', char.id)) return false;
+      if (searchTerm) {
+        const haystack = [
+          char.name,
+          char.faction || '',
+          char.personalSkill || '',
+          char.diadem || '',
+          char.notes || ''
+        ].join(' ').toLowerCase();
+        if (!haystack.includes(searchTerm)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === 'default') return filtered;
+
+    return [...filtered].sort((a, b) => {
+      if (sortBy === 'name') return a.name.localeCompare(b.name);
+      if (sortBy === 'total') return sumStats(b.growths) - sumStats(a.growths);
+      return (Number(b.growths[sortBy]) || 0) - (Number(a.growths[sortBy]) || 0);
+    });
+  }
+
+  function updateSummary(visibleList) {
+    const recruitedCount = visibleList.filter((c) => isTracked('char', c.id)).length;
+    summaryEl.textContent = `${visibleList.length} unit${visibleList.length === 1 ? '' : 's'} • ${recruitedCount} recruited on this route`;
   }
 
   function renderGrid() {
-    updateSummary();
+    const visible = getVisibleCharacters();
+    updateSummary(visible);
 
-    if (!filtered.length) {
-      grid.innerHTML = `<div class="empty-state">Nenhuma unidade disponível para esta rota.</div>`;
+    if (!visible.length) {
+      grid.innerHTML = `<div class="empty-state">No units match the selected filters.</div>`;
       return;
     }
 
-    grid.innerHTML = filtered.map((char) => {
+    grid.innerHTML = visible.map((char) => {
       const recruited = isTracked('char', char.id);
       const simClassId = selectedClassByChar.get(char.id) || '';
       const simClass = availableClasses.find((c) => c.id === simClassId);
@@ -261,7 +324,7 @@ export async function renderCharactersView(container) {
               ${renderCharacterCrest(char.name, char.routes, 'lg')}
               <div class="char-title-meta">
                 <h2 class="dossier-name">${char.name}</h2>
-                <span class="char-subtitle">${char.notes || 'Unidade jogável'}</span>
+                <span class="char-subtitle">${char.faction || 'Playable Unit'}</span>
               </div>
             </div>
             <div class="dossier-hero-badges">
@@ -292,9 +355,9 @@ export async function renderCharactersView(container) {
 
             <div class="sim-panel">
               <div class="sim-row">
-                <label for="sim-${char.id}">Simular Classe:</label>
+                <label for="sim-${char.id}">Simulate Class:</label>
                 <select id="sim-${char.id}" class="class-sim-select" data-char-id="${char.id}">
-                  <option value="">Base (sem bónus)</option>
+                  <option value="">Base (No Class Bonus)</option>
                   ${classOptions}
                 </select>
               </div>
@@ -305,8 +368,8 @@ export async function renderCharactersView(container) {
 
             <div class="growths-panel">
               <div class="growths-heading">
-                <span>Perfil de Crescimentos</span>
-                <span class="growths-legend" data-growths-legend>${simClass ? `${simClass.name} (${simClass.tier})` : 'Valores base'}</span>
+                <span>Growth Rate Profile</span>
+                <span class="growths-legend" data-growths-legend>${simClass ? `${simClass.name} (${simClass.tier})` : 'Base values'}</span>
               </div>
 
               <div class="dossier-growth-studio">
@@ -314,25 +377,26 @@ export async function renderCharactersView(container) {
                   ${renderGrowthRadarSvg(char.growths, totalsMap, palette)}
                   <div class="radar-legend">
                     <span class="radar-legend-item"><i class="radar-swatch radar-swatch-base"></i>Base</span>
-                    <span class="radar-legend-item"><i class="radar-swatch radar-swatch-total"></i>Atual</span>
+                    <span class="radar-legend-item"><i class="radar-swatch radar-swatch-total"></i>Active</span>
                   </div>
                 </div>
                 <div class="growths-grid growths-grid-compact">${statsHtml}</div>
               </div>
             </div>
+
+            ${char.notes ? `<div class="unit-notes-strip">${char.notes}</div>` : ''}
           </div>
 
           <div class="card-footer">
             <button type="button" class="track-btn ${recruited ? 'active' : ''}" data-char-id="${char.id}">
-              ${recruited ? '✓ Recrutado' : 'Marcar Recrutado'}
+              ${recruited ? '✓ Recruited' : 'Mark Recruited'}
             </button>
           </div>
         </article>
       `;
     }).join('');
 
-    // Inicializar estado de coordenadas do radar para animações suaves
-    filtered.forEach((char) => {
+    visible.forEach((char) => {
       const cardEl = grid.querySelector(`[data-char-card="${char.id}"]`);
       if (!cardEl) return;
       const simClass = availableClasses.find((c) => c.id === selectedClassByChar.get(char.id));
@@ -349,7 +413,7 @@ export async function renderCharactersView(container) {
     const classId = select.value;
     selectedClassByChar.set(charId, classId);
 
-    const char = filtered.find((c) => c.id === charId);
+    const char = routeCharacters.find((c) => c.id === charId);
     const simClass = availableClasses.find((c) => c.id === classId);
     const cardEl = select.closest('.card');
 
@@ -363,25 +427,47 @@ export async function renderCharactersView(container) {
     if (!btn) return;
 
     const charId = btn.dataset.charId;
-    const char = filtered.find((c) => c.id === charId);
+    const char = routeCharacters.find((c) => c.id === charId);
     const charName = char ? char.name : charId;
     const nowRecruited = toggleTracked('char', charId);
 
-    const cardEl = btn.closest('.card');
-    if (cardEl) {
-      cardEl.classList.toggle('is-done', nowRecruited);
+    if (statusFilter !== 'all') {
+      renderGrid();
+    } else {
+      const cardEl = btn.closest('.card');
+      if (cardEl) cardEl.classList.toggle('is-done', nowRecruited);
+      btn.classList.toggle('active', nowRecruited);
+      btn.textContent = nowRecruited ? '✓ Recruited' : 'Mark Recruited';
+      updateSummary(getVisibleCharacters());
     }
-    btn.classList.toggle('active', nowRecruited);
-    btn.textContent = nowRecruited ? '✓ Recrutado' : 'Marcar Recrutado';
-    updateSummary();
 
     showToast({
-      title: nowRecruited ? 'Unidade Recrutada' : 'Recrutamento Removido',
+      title: nowRecruited ? 'Unit Recruited' : 'Recruitment Removed',
       message: nowRecruited
-        ? `${charName} marcada como recrutada.`
-        : `${charName} desmarcada de recrutada.`,
+        ? `${charName} marked as Recruited.`
+        : `${charName} unmarked from Recruited.`,
       tone: nowRecruited ? 'success' : 'neutral'
     });
+  });
+
+  container.querySelector('#unit-search').addEventListener('input', (e) => {
+    searchTerm = e.target.value.toLowerCase().trim();
+    renderGrid();
+  });
+
+  container.querySelector('#unit-sort').addEventListener('change', (e) => {
+    sortBy = e.target.value;
+    renderGrid();
+  });
+
+  statusBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    statusFilter = btn.dataset.status;
+    statusBar.querySelectorAll('.seg-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.status === statusFilter);
+    });
+    renderGrid();
   });
 
   await renderRouteProgress(progressSlot);

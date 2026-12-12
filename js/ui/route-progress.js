@@ -49,7 +49,7 @@ async function computeRouteProgress() {
 function buildProgressMarkup() {
   const dashArray = RING_CIRCUMFERENCE.toFixed(2);
   return `
-    <section class="route-progress" aria-label="Progresso geral da rota ativa">
+    <section class="route-progress" aria-label="Overall campaign progress for the active route">
       <div class="rp-ring-wrap" aria-hidden="true">
         <svg class="rp-ring-svg" viewBox="0 0 68 68">
           <circle class="rp-ring-bg" cx="34" cy="34" r="${RING_RADIUS}" />
@@ -69,10 +69,10 @@ function buildProgressMarkup() {
       <div class="rp-main">
         <div class="route-progress-header">
           <div class="route-progress-title-group">
-            <span class="route-progress-title">Progresso da Campanha</span>
+            <span class="route-progress-title">Campaign Progress</span>
             <span class="route-progress-route-tag" data-rp-route></span>
           </div>
-          <span class="route-progress-fraction" data-rp-fraction>0 de 0 concluídos</span>
+          <span class="route-progress-fraction" data-rp-fraction>0 of 0 completed</span>
         </div>
 
         <div
@@ -97,7 +97,7 @@ function buildProgressMarkup() {
 
           <div class="rp-metric">
             <div class="rp-metric-top">
-              <span>Unidades</span>
+              <span>Units</span>
               <strong data-rp-chars>0/0</strong>
             </div>
             <div class="rp-mini-track"><div class="rp-mini-fill" data-rp-chars-bar></div></div>
@@ -140,7 +140,7 @@ export async function renderRouteProgress(slotElement) {
   const ravenBar = slotElement.querySelector('[data-rp-raven-bar]');
 
   if (routeTag) routeTag.textContent = stats.routeLabel;
-  if (fractionEl) fractionEl.textContent = `${stats.totalDone} de ${stats.totalItems} concluídos`;
+  if (fractionEl) fractionEl.textContent = `${stats.totalDone} of ${stats.totalItems} completed`;
   if (pctEl) pctEl.textContent = `${stats.percent}%`;
   if (barEl) barEl.setAttribute('aria-valuenow', String(stats.percent));
   if (fillEl) fillEl.style.width = `${stats.percent}%`;

@@ -7,7 +7,7 @@ export async function loadData(fileName) {
 
   const response = await fetch(`./data/${fileName}`);
   if (!response.ok) {
-    throw new Error(`Erro ao carregar data/${fileName}: ${response.status}`);
+    throw new Error(`Failed to load data/${fileName}: ${response.status}`);
   }
 
   const data = await response.json();

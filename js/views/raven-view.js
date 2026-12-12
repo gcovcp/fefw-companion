@@ -14,11 +14,11 @@ export async function renderRavenView(container) {
       <span class="codex-banner-icon" aria-hidden="true">${UI_ICONS.feather}</span>
       <div>
         <h2 class="codex-banner-title">Pale Raven's Perch — Dagsion</h2>
-        <p class="codex-banner-sub">Guia rápido de respostas ótimas para maximizar Support nas conversas de Dagsion.</p>
+        <p class="codex-banner-sub">Quick reference for optimal dialogue responses to maximize Support in Dagsion.</p>
       </div>
     </div>
     <div class="toolbar">
-      <input type="search" id="raven-search" placeholder="Pesquisar personagem ou tema de conversa..." />
+      <input type="search" id="raven-search" placeholder="Search character or conversation topic..." />
     </div>
     <div id="raven-summary" class="status-summary"></div>
     <div id="raven-list" class="grid-cards"></div>
@@ -37,10 +37,10 @@ export async function renderRavenView(container) {
     });
 
     const doneCount = filtered.filter((item) => isTracked('raven', item.character)).length;
-    summaryEl.textContent = `${filtered.length} registo(s) • ${doneCount} conversa(s) concluída(s) nesta rota`;
+    summaryEl.textContent = `${filtered.length} entr${filtered.length === 1 ? 'y' : 'ies'} • ${doneCount} completed on this route`;
 
     if (!filtered.length) {
-      list.innerHTML = `<div class="empty-state">Sem registos do Pale Raven's Perch para esta pesquisa.</div>`;
+      list.innerHTML = `<div class="empty-state">No Pale Raven's Perch entries match your search.</div>`;
       return;
     }
 
@@ -58,7 +58,7 @@ export async function renderRavenView(container) {
               ${renderCharacterCrest(item.character, item.routes, 'sm')}
               <div class="char-title-meta">
                 <h2 class="card-title">${item.character}</h2>
-                <span class="char-subtitle">${item.conversations.length} diálogo(s) em Dagsion</span>
+                <span class="char-subtitle">${item.conversations.length} dialogue${item.conversations.length === 1 ? '' : 's'} in Dagsion</span>
               </div>
             </div>
             <span class="badge">Dagsion</span>
@@ -72,7 +72,7 @@ export async function renderRavenView(container) {
                   <div class="qa-answer-plaque">
                     <span class="qa-heart" aria-hidden="true">${UI_ICONS.heart}</span>
                     <div>
-                      <span class="qa-answer-tag">Resposta Ótima</span>
+                      <span class="qa-answer-tag">Best Answer</span>
                       <div class="qa-answer">${c.bestAnswer}</div>
                     </div>
                   </div>
@@ -83,7 +83,7 @@ export async function renderRavenView(container) {
 
           <div class="card-footer">
             <button type="button" class="track-btn ${done ? 'active' : ''}" data-char="${item.character}">
-              ${done ? '✓ Conversa Feita' : 'Marcar Feita'}
+              ${done ? '✓ Conversation Done' : 'Mark Done'}
             </button>
           </div>
         </article>
@@ -98,10 +98,10 @@ export async function renderRavenView(container) {
     const nowDone = toggleTracked('raven', charName);
 
     showToast({
-      title: nowDone ? 'Conversa Concluída' : 'Conversa Reaberta',
+      title: nowDone ? 'Conversation Completed' : 'Conversation Reopened',
       message: nowDone
-        ? `Conversa com ${charName} marcada como feita.`
-        : `Conversa com ${charName} desmarcada.`,
+        ? `Conversation with ${charName} marked as done.`
+        : `Conversation with ${charName} unmarked.`,
       tone: nowDone ? 'success' : 'neutral'
     });
 
