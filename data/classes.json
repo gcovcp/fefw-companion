@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cataphract",
+    "name": "Cataphract",
+    "tier": "Advanced",
+    "weapons": ["Lance", "Axe"],
+    "requirements": "Lance B, Heavy Armor C",
+    "mastery": "A preencher conforme desbloqueio",
+    "routes": ["all"],
+    "notes": "Cavalaria pesada; verificar requisito específico de selo ou exame."
+  },
+  {
+    "id": "dragoon",
+    "name": "Dragoon",
+    "tier": "Advanced",
+    "weapons": ["Lance", "Sword"],
+    "requirements": "Lance B, Riding C",
+    "mastery": "A preencher conforme desbloqueio",
+    "routes": ["all"],
+    "notes": "Alta mobilidade ofensiva."
+  },
+  {
+    "id": "caladrius",
+    "name": "Caladrius",
+    "tier": "Master",
+    "weapons": ["Faith", "Reason"],
+    "requirements": "Faith A, Reason B",
+    "mastery": "A preencher",
+    "routes": ["theodora", "leda"],
+    "notes": "Classe avançada de suporte/magia."
+  }
+]

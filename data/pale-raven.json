@@ -1,0 +1,22 @@
+[
+  {
+    "character": "Cai",
+    "routes": ["all"],
+    "conversations": [
+      {
+        "prompt": "Exemplo de tema / pergunta em Dagsion",
+        "bestAnswer": "Resposta ótima para maximizar support com a Eshmel"
+      }
+    ]
+  },
+  {
+    "character": "Theodora",
+    "routes": ["theodora"],
+    "conversations": [
+      {
+        "prompt": "Exemplo de diálogo específico da rota",
+        "bestAnswer": "Resposta ótima"
+      }
+    ]
+  }
+]
