@@ -1332,6 +1332,392 @@ input[type="search"]:focus {
   border-left: 2px solid var(--unit-primary, var(--accent));
 }
 
+/* === Active Squad ("My Squad") Controls & Visual State === */
+.squad-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: rgba(15, 19, 30, 0.88);
+  color: #f3dc91;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.squad-filter-btn:hover {
+  border-color: rgba(250, 204, 21, 0.65);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.squad-filter-btn.active {
+  border-color: rgba(250, 204, 21, 0.78);
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.26), rgba(36, 28, 14, 0.94));
+  color: var(--divine-light);
+  box-shadow: 0 0 18px rgba(234, 179, 8, 0.24);
+}
+
+.squad-star-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--divine-gold);
+  display: inline-flex;
+}
+
+.squad-star-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.squad-count-pill {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0.06rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.18);
+  color: var(--divine-light);
+}
+
+.dossier-card.is-squad {
+  border-color: rgba(250, 204, 21, 0.48);
+  box-shadow: var(--shadow-card), 0 0 22px rgba(234, 179, 8, 0.12);
+}
+
+.dossier-card.is-focused-unit {
+  border-color: var(--divine-gold);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45), 0 0 36px rgba(250, 204, 21, 0.32);
+  animation: focus-pulse 1.2s ease-in-out 2;
+}
+
+@keyframes focus-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+
+.dossier-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+
+.squad-ribbon {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.28), rgba(212, 175, 55, 0.12));
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  color: var(--divine-light);
+}
+
+.squad-ribbon.is-visible {
+  display: inline-flex;
+  align-items: center;
+}
+
+.squad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: rgba(17, 21, 32, 0.9);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.76rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.squad-btn:hover {
+  color: var(--divine-light);
+  border-color: rgba(250, 204, 21, 0.5);
+  background: rgba(234, 179, 8, 0.12);
+}
+
+.squad-btn.active {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.24), rgba(32, 25, 12, 0.9));
+  border-color: rgba(250, 204, 21, 0.65);
+  color: var(--divine-light);
+  font-weight: 600;
+}
+
+/* === Target Class Progression Planner === */
+.progression-panel {
+  background: rgba(10, 13, 21, 0.74);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.progression-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.progression-heading-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.progression-title {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progression-count-pill {
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 0.1rem 0.46rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-light);
+}
+
+.plan-clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.plan-clear-btn:hover {
+  color: var(--danger-light);
+  background: var(--danger-soft);
+}
+
+.plan-clear-btn.is-hidden {
+  display: none;
+}
+
+.progression-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.48rem;
+}
+
+.plan-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.plan-slot-label {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.plan-slot-select {
+  width: 100%;
+  padding: 0.34rem 0.52rem;
+  font-size: 0.79rem;
+}
+
+.plan-empty-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  padding: 0.35rem 0.5rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed var(--border-subtle);
+}
+
+.plan-roadmap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.plan-step-card {
+  background: rgba(16, 20, 32, 0.82);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.plan-step-card.is-mastered {
+  border-left-color: var(--success);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), rgba(16, 20, 32, 0.85) 38%);
+}
+
+.plan-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.plan-step-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.plan-step-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-light);
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.plan-step-name {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+}
+
+.badge-xs {
+  font-size: 0.6rem;
+  padding: 0.1rem 0.42rem;
+}
+
+.plan-mastered-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--success-light);
+}
+
+.plan-sim-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  color: var(--accent-light);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.plan-sim-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.plan-step-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.38rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+.plan-step-detail strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.plan-step-mastery strong {
+  color: #f6dd8d;
+}
+
+.plan-detail-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--accent-light);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.plan-detail-icon-gold {
+  color: #f6dd8d;
+}
+
+.plan-detail-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+/* === Pale Raven's Perch Link & Expand Controls === */
+.char-identity-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: opacity 0.18s ease;
+}
+
+.char-identity-link:hover .card-title {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.raven-expand-btn {
+  margin-top: 0.65rem;
+  width: 100%;
+  background: rgba(14, 18, 29, 0.78);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--accent-light);
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 0.44rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.raven-expand-btn:hover {
+  border-style: solid;
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
 /* === Rodapé dos Cartões & Botões === */
 .card-footer {
   margin-top: auto;

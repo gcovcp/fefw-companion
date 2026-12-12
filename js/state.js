@@ -8,6 +8,18 @@ const ROUTE_LABELS = {
   leda: "Leda's Path"
 };
 
+let focusedUnitId = null;
+
+export function setFocusedUnit(charId) {
+  focusedUnitId = charId || null;
+}
+
+export function consumeFocusedUnit() {
+  const target = focusedUnitId;
+  focusedUnitId = null;
+  return target;
+}
+
 export function getSelectedRoute() {
   return localStorage.getItem(ROUTE_KEY) || 'all';
 }
@@ -36,21 +48,21 @@ function getProgressKey() {
   return `fefw_progress_${getSelectedRoute()}`;
 }
 
-function readProgress() {
+function readJsonStorage(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(getProgressKey())) || {};
+    return JSON.parse(localStorage.getItem(key)) || fallback;
   } catch {
-    return {};
+    return fallback;
   }
 }
 
 export function isTracked(category, id) {
-  const data = readProgress();
+  const data = readJsonStorage(getProgressKey(), {});
   return Boolean(data[`${category}:${id}`]);
 }
 
 export function toggleTracked(category, id) {
-  const data = readProgress();
+  const data = readJsonStorage(getProgressKey(), {});
   const key = `${category}:${id}`;
   data[key] = !data[key];
   localStorage.setItem(getProgressKey(), JSON.stringify(data));
@@ -60,4 +72,74 @@ export function toggleTracked(category, id) {
     })
   );
   return data[key];
+}
+
+/* === Active Squad ("My Squad") per route === */
+function getSquadKey() {
+  return `fefw_squad_${getSelectedRoute()}`;
+}
+
+export function getSquadSet() {
+  const list = readJsonStorage(getSquadKey(), []);
+  return new Set(Array.isArray(list) ? list : []);
+}
+
+export function isInSquad(charId) {
+  return getSquadSet().has(charId);
+}
+
+export function toggleSquad(charId) {
+  const set = getSquadSet();
+  let added;
+  if (set.has(charId)) {
+    set.delete(charId);
+    added = false;
+  } else {
+    set.add(charId);
+    added = true;
+  }
+  localStorage.setItem(getSquadKey(), JSON.stringify([...set]));
+  window.dispatchEvent(new CustomEvent('squadchange', { detail: { charId, added } }));
+  return added;
+}
+
+/* === Target Class Progression (4 slots per unit per route) === */
+function getPlansKey() {
+  return `fefw_unit_plans_${getSelectedRoute()}`;
+}
+
+export const PLAN_SLOTS = ['early', 'advanced', 'master', 'divine'];
+
+export function getUnitPlan(charId) {
+  const allPlans = readJsonStorage(getPlansKey(), {});
+  const saved = allPlans[charId] || {};
+  return {
+    early: saved.early || '',
+    advanced: saved.advanced || '',
+    master: saved.master || '',
+    divine: saved.divine || ''
+  };
+}
+
+export function setUnitPlanSlot(charId, slot, classId) {
+  if (!PLAN_SLOTS.includes(slot)) return getUnitPlan(charId);
+  const allPlans = readJsonStorage(getPlansKey(), {});
+  const current = {
+    early: '',
+    advanced: '',
+    master: '',
+    divine: '',
+    ...(allPlans[charId] || {})
+  };
+  current[slot] = classId || '';
+  allPlans[charId] = current;
+  localStorage.setItem(getPlansKey(), JSON.stringify(allPlans));
+  return current;
+}
+
+export function clearUnitPlan(charId) {
+  const allPlans = readJsonStorage(getPlansKey(), {});
+  delete allPlans[charId];
+  localStorage.setItem(getPlansKey(), JSON.stringify(allPlans));
+  return { early: '', advanced: '', master: '', divine: '' };
 }

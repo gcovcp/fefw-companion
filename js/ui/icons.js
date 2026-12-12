@@ -85,6 +85,8 @@ export const UI_ICONS = {
   heart: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 13.6C8 13.6 2.2 10 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10 8 13.6 8 13.6Z" fill="currentColor" fill-opacity="0.28"/></svg>`,
   feather: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5C9.2 3.1 5.4 6.5 3.2 12.8L6.6 11.4C10.1 10 12.6 6.8 13.5 2.5Z" fill="currentColor" fill-opacity="0.22"/><path d="M2.5 13.5L8.4 7.6"/></svg>`,
   inspect: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5H3.5V12.5H12.5V9.5"/><path d="M9.5 3.5H12.5V6.5"/><path d="M7.5 8.5L12.5 3.5"/></svg>`,
+  star: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M8 2L9.85 5.75L14 6.35L11 9.25L11.7 13.4L8 11.45L4.3 13.4L5 9.25L2 6.35L6.15 5.75L8 2Z" fill="currentColor" fill-opacity="0.22"/></svg>`,
+  starFilled: `<svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 2L9.85 5.75L14 6.35L11 9.25L11.7 13.4L8 11.45L4.3 13.4L5 9.25L2 6.35L6.15 5.75L8 2Z"/></svg>`,
   close: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4L12 12M12 4L4 12"/></svg>`
 };
 

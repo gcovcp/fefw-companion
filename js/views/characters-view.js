@@ -1,5 +1,15 @@
 import { loadData } from '../data-loader.js';
-import { matchesRoute, isTracked, toggleTracked } from '../state.js';
+import {
+  clearUnitPlan,
+  consumeFocusedUnit,
+  getUnitPlan,
+  isInSquad,
+  isTracked,
+  matchesRoute,
+  setUnitPlanSlot,
+  toggleSquad,
+  toggleTracked
+} from '../state.js';
 import {
   RADAR_STATS,
   UI_ICONS,
@@ -16,6 +26,13 @@ import { showToast } from '../ui/toast.js';
 const STAT_ORDER = RADAR_STATS;
 const TIER_ORDER = ['Beginner', 'Specialist', 'Advanced', 'Master', 'Divine'];
 
+const PROGRESSION_STAGES = [
+  { key: 'early', step: 1, label: 'Early', placeholder: 'Beginner / Specialist', tiers: ['Beginner', 'Specialist'] },
+  { key: 'advanced', step: 2, label: 'Advanced', placeholder: 'Advanced Class', tiers: ['Advanced'] },
+  { key: 'master', step: 3, label: 'Master', placeholder: 'Master Class', tiers: ['Master'] },
+  { key: 'divine', step: 4, label: 'Divine', placeholder: 'Divine Class', tiers: ['Divine'] }
+];
+
 const radarAnimState = new WeakMap();
 
 function renderGroupedClassOptions(availableClasses, selectedId) {
@@ -27,6 +44,26 @@ function renderGroupedClassOptions(availableClasses, selectedId) {
       .join('');
     return `<optgroup label="${tier}">${options}</optgroup>`;
   }).join('');
+}
+
+function renderStageClassOptions(availableClasses, tiers, selectedId, placeholder) {
+  let optionsHtml = `<option value="">— ${placeholder} —</option>`;
+  if (tiers.length > 1) {
+    optionsHtml += tiers.map((tier) => {
+      const group = availableClasses.filter((c) => c.tier === tier);
+      if (!group.length) return '';
+      const opts = group
+        .map((c) => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${c.name}</option>`)
+        .join('');
+      return `<optgroup label="${tier}">${opts}</optgroup>`;
+    }).join('');
+  } else {
+    const group = availableClasses.filter((c) => c.tier === tiers[0]);
+    optionsHtml += group
+      .map((c) => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${c.name}</option>`)
+      .join('');
+  }
+  return optionsHtml;
 }
 
 function formatRouteBadge(routes = []) {
@@ -136,6 +173,96 @@ function renderGrowthRow(stat, base, bonus) {
   `;
 }
 
+function renderProgressionRoadmap(plan, classesById, charId) {
+  const chosenStages = PROGRESSION_STAGES
+    .map((stage) => ({
+      stage,
+      cls: plan[stage.key] ? classesById.get(plan[stage.key]) : null
+    }))
+    .filter((entry) => Boolean(entry.cls));
+
+  if (!chosenStages.length) {
+    return `<div class="plan-empty-hint">Select up to 4 target classes above to map certification requirements &amp; Mastery skills.</div>`;
+  }
+
+  return `
+    <div class="plan-roadmap-list">
+      ${chosenStages.map(({ stage, cls }) => {
+        const mastered = isTracked('class', cls.id);
+        const tierKey = cls.tier.toLowerCase();
+        return `
+          <div class="plan-step-card ${mastered ? 'is-mastered' : ''}">
+            <div class="plan-step-top">
+              <div class="plan-step-title-group">
+                <span class="plan-step-num">${stage.step}</span>
+                <strong class="plan-step-name">${cls.name}</strong>
+                <span class="badge badge-tier-${tierKey} badge-xs">${cls.tier}</span>
+                ${mastered ? '<span class="plan-mastered-tag">✓ Mastered</span>' : ''}
+              </div>
+              <button
+                type="button"
+                class="plan-sim-btn"
+                data-plan-sim-char="${charId}"
+                data-plan-sim-class="${cls.id}"
+                title="Preview ${cls.name} in the Growth Simulator"
+              >Simulate</button>
+            </div>
+            <div class="plan-step-detail">
+              <span class="plan-detail-icon" aria-hidden="true">${UI_ICONS.scroll}</span>
+              <span><strong>Req:</strong> ${cls.requirements}</span>
+            </div>
+            <div class="plan-step-detail plan-step-mastery">
+              <span class="plan-detail-icon plan-detail-icon-gold" aria-hidden="true">${UI_ICONS.laurel}</span>
+              <span><strong>Mastery:</strong> ${cls.mastery}</span>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderProgressionPanel(charId, availableClasses, classesById) {
+  const plan = getUnitPlan(charId);
+  const plannedCount = PROGRESSION_STAGES.filter((s) => plan[s.key] && classesById.has(plan[s.key])).length;
+
+  return `
+    <div class="progression-panel" data-plan-panel="${charId}">
+      <div class="progression-header">
+        <div class="progression-heading-group">
+          <span class="progression-title">Target Class Progression</span>
+          <span class="progression-count-pill" data-plan-count>${plannedCount}/4 Planned</span>
+        </div>
+        <button
+          type="button"
+          class="plan-clear-btn ${plannedCount > 0 ? '' : 'is-hidden'}"
+          data-plan-clear="${charId}"
+        >Clear</button>
+      </div>
+
+      <div class="progression-slots">
+        ${PROGRESSION_STAGES.map((stage) => `
+          <label class="plan-slot">
+            <span class="plan-slot-label">${stage.step}. ${stage.label}</span>
+            <select
+              class="plan-slot-select"
+              data-plan-char="${charId}"
+              data-plan-slot="${stage.key}"
+              aria-label="${stage.label} target class"
+            >
+              ${renderStageClassOptions(availableClasses, stage.tiers, plan[stage.key], stage.placeholder)}
+            </select>
+          </label>
+        `).join('')}
+      </div>
+
+      <div class="progression-roadmap" data-plan-roadmap>
+        ${renderProgressionRoadmap(plan, classesById, charId)}
+      </div>
+    </div>
+  `;
+}
+
 function updateCardGrowthsInPlace(cardEl, char, simClass) {
   const baseTotal = sumStats(char.growths);
   const totalsMap = computeTotalsMap(char, simClass);
@@ -204,11 +331,13 @@ export async function renderCharactersView(container) {
   ]);
 
   const availableClasses = classes.filter((c) => matchesRoute(c.routes));
+  const classesById = new Map(classes.map((c) => [c.id, c]));
   const routeCharacters = characters.filter((c) => matchesRoute(c.routes));
   const selectedClassByChar = new Map();
 
   let searchTerm = '';
   let statusFilter = 'all';
+  let squadOnly = false;
   let sortBy = 'default';
 
   container.innerHTML = `
@@ -235,6 +364,11 @@ export async function renderCharactersView(container) {
           <option value="Res">Sort: Highest Res</option>
           <option value="Cha">Sort: Highest Cha</option>
         </select>
+        <button type="button" id="squad-only-btn" class="squad-filter-btn" aria-pressed="false">
+          <span class="squad-star-icon" aria-hidden="true">${UI_ICONS.starFilled}</span>
+          <span>My Squad Only</span>
+          <span class="squad-count-pill" data-squad-count>0</span>
+        </button>
         <div class="segmented-control" id="unit-status-filter" role="group" aria-label="Filter by recruitment status">
           <button type="button" class="seg-btn active" data-status="all">All</button>
           <button type="button" class="seg-btn" data-status="pending">Unrecruited</button>
@@ -251,9 +385,18 @@ export async function renderCharactersView(container) {
   const summaryEl = container.querySelector('#characters-summary');
   const grid = container.querySelector('#characters-grid');
   const statusBar = container.querySelector('#unit-status-filter');
+  const squadOnlyBtn = container.querySelector('#squad-only-btn');
+  const squadCountEl = container.querySelector('[data-squad-count]');
+
+  function updateSquadCounter() {
+    const count = routeCharacters.filter((c) => isInSquad(c.id)).length;
+    if (squadCountEl) squadCountEl.textContent = String(count);
+    return count;
+  }
 
   function getVisibleCharacters() {
     const filtered = routeCharacters.filter((char) => {
+      if (squadOnly && !isInSquad(char.id)) return false;
       if (statusFilter === 'done' && !isTracked('char', char.id)) return false;
       if (statusFilter === 'pending' && isTracked('char', char.id)) return false;
       if (searchTerm) {
@@ -280,7 +423,25 @@ export async function renderCharactersView(container) {
 
   function updateSummary(visibleList) {
     const recruitedCount = visibleList.filter((c) => isTracked('char', c.id)).length;
-    summaryEl.textContent = `${visibleList.length} unit${visibleList.length === 1 ? '' : 's'} • ${recruitedCount} recruited on this route`;
+    const squadCount = updateSquadCounter();
+    const squadNote = squadOnly ? ' (My Squad filter active)' : ` • ${squadCount} in My Squad`;
+    summaryEl.textContent = `${visibleList.length} unit${visibleList.length === 1 ? '' : 's'} • ${recruitedCount} recruited${squadNote}`;
+  }
+
+  function refreshPlanUI(cardEl, charId) {
+    const plan = getUnitPlan(charId);
+    const plannedCount = PROGRESSION_STAGES.filter((s) => plan[s.key] && classesById.has(plan[s.key])).length;
+
+    const countEl = cardEl.querySelector('[data-plan-count]');
+    if (countEl) countEl.textContent = `${plannedCount}/4 Planned`;
+
+    const clearBtn = cardEl.querySelector('[data-plan-clear]');
+    if (clearBtn) clearBtn.classList.toggle('is-hidden', plannedCount === 0);
+
+    const roadmapEl = cardEl.querySelector('[data-plan-roadmap]');
+    if (roadmapEl) {
+      roadmapEl.innerHTML = renderProgressionRoadmap(plan, classesById, charId);
+    }
   }
 
   function renderGrid() {
@@ -288,12 +449,16 @@ export async function renderCharactersView(container) {
     updateSummary(visible);
 
     if (!visible.length) {
-      grid.innerHTML = `<div class="empty-state">No units match the selected filters.</div>`;
+      const emptyMsg = squadOnly
+        ? 'No units in your Active Squad yet. Click "Active Squad" on any unit dossier to build your current run team.'
+        : 'No units match the selected filters.';
+      grid.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
       return;
     }
 
     grid.innerHTML = visible.map((char) => {
       const recruited = isTracked('char', char.id);
+      const inSquad = isInSquad(char.id);
       const simClassId = selectedClassByChar.get(char.id) || '';
       const simClass = availableClasses.find((c) => c.id === simClassId);
       const palette = resolveCrestPalette(char.name, char.routes);
@@ -315,7 +480,7 @@ export async function renderCharactersView(container) {
 
       return `
         <article
-          class="card dossier-card ${recruited ? 'is-done' : ''}"
+          class="card dossier-card ${recruited ? 'is-done' : ''} ${inSquad ? 'is-squad' : ''}"
           data-char-card="${char.id}"
           style="--unit-primary: ${palette.primary}; --unit-secondary: ${palette.secondary}; --unit-light: ${palette.light};"
         >
@@ -323,7 +488,10 @@ export async function renderCharactersView(container) {
             <div class="char-identity">
               ${renderCharacterCrest(char.name, char.routes, 'lg')}
               <div class="char-title-meta">
-                <h2 class="dossier-name">${char.name}</h2>
+                <div class="dossier-name-row">
+                  <h2 class="dossier-name">${char.name}</h2>
+                  <span class="squad-ribbon ${inSquad ? 'is-visible' : ''}" data-squad-ribbon>★ Squad</span>
+                </div>
                 <span class="char-subtitle">${char.faction || 'Playable Unit'}</span>
               </div>
             </div>
@@ -384,10 +552,22 @@ export async function renderCharactersView(container) {
               </div>
             </div>
 
+            ${renderProgressionPanel(char.id, availableClasses, classesById)}
+
             ${char.notes ? `<div class="unit-notes-strip">${char.notes}</div>` : ''}
           </div>
 
-          <div class="card-footer">
+          <div class="card-footer card-footer-split">
+            <button
+              type="button"
+              class="squad-btn ${inSquad ? 'active' : ''}"
+              data-squad-id="${char.id}"
+              aria-pressed="${String(inSquad)}"
+            >
+              <span class="btn-svg-icon" aria-hidden="true">${inSquad ? UI_ICONS.starFilled : UI_ICONS.star}</span>
+              <span>${inSquad ? 'In My Squad' : 'Active Squad'}</span>
+            </button>
+
             <button type="button" class="track-btn ${recruited ? 'active' : ''}" data-char-id="${char.id}">
               ${recruited ? '✓ Recruited' : 'Mark Recruited'}
             </button>
@@ -406,27 +586,115 @@ export async function renderCharactersView(container) {
   }
 
   grid.addEventListener('change', (e) => {
-    const select = e.target.closest('.class-sim-select');
-    if (!select) return;
+    const simSelect = e.target.closest('.class-sim-select');
+    if (simSelect) {
+      const charId = simSelect.dataset.charId;
+      const classId = simSelect.value;
+      selectedClassByChar.set(charId, classId);
 
-    const charId = select.dataset.charId;
-    const classId = select.value;
-    selectedClassByChar.set(charId, classId);
+      const char = routeCharacters.find((c) => c.id === charId);
+      const simClass = availableClasses.find((c) => c.id === classId);
+      const cardEl = simSelect.closest('.card');
 
-    const char = routeCharacters.find((c) => c.id === charId);
-    const simClass = availableClasses.find((c) => c.id === classId);
-    const cardEl = select.closest('.card');
+      if (char && cardEl) {
+        updateCardGrowthsInPlace(cardEl, char, simClass);
+      }
+      return;
+    }
 
-    if (char && cardEl) {
-      updateCardGrowthsInPlace(cardEl, char, simClass);
+    const planSelect = e.target.closest('.plan-slot-select');
+    if (planSelect) {
+      const charId = planSelect.dataset.planChar;
+      const slot = planSelect.dataset.planSlot;
+      const classId = planSelect.value;
+      setUnitPlanSlot(charId, slot, classId);
+      const cardEl = planSelect.closest('.card');
+      if (cardEl) {
+        refreshPlanUI(cardEl, charId);
+      }
+      const cls = classId ? classesById.get(classId) : null;
+      const char = routeCharacters.find((c) => c.id === charId);
+      if (cls && char) {
+        showToast({
+          title: 'Target Class Saved',
+          message: `${char.name} → ${cls.name} (${cls.tier}) added to progression.`,
+          tone: 'success',
+          duration: 2200
+        });
+      }
     }
   });
 
   grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.track-btn');
-    if (!btn) return;
+    const clearBtn = e.target.closest('[data-plan-clear]');
+    if (clearBtn) {
+      const charId = clearBtn.dataset.planClear;
+      clearUnitPlan(charId);
+      const cardEl = clearBtn.closest('.card');
+      if (cardEl) {
+        cardEl.querySelectorAll('.plan-slot-select').forEach((sel) => {
+          sel.value = '';
+        });
+        refreshPlanUI(cardEl, charId);
+      }
+      return;
+    }
 
-    const charId = btn.dataset.charId;
+    const planSimBtn = e.target.closest('[data-plan-sim-class]');
+    if (planSimBtn) {
+      const charId = planSimBtn.dataset.planSimChar;
+      const classId = planSimBtn.dataset.planSimClass;
+      const cardEl = planSimBtn.closest('.card');
+      const char = routeCharacters.find((c) => c.id === charId);
+      const simClass = availableClasses.find((c) => c.id === classId) || classesById.get(classId);
+      if (cardEl && char && simClass) {
+        selectedClassByChar.set(charId, classId);
+        const selectEl = cardEl.querySelector('.class-sim-select');
+        if (selectEl) selectEl.value = classId;
+        updateCardGrowthsInPlace(cardEl, char, simClass);
+      }
+      return;
+    }
+
+    const squadBtn = e.target.closest('.squad-btn');
+    if (squadBtn) {
+      const charId = squadBtn.dataset.squadId;
+      const char = routeCharacters.find((c) => c.id === charId);
+      const charName = char ? char.name : charId;
+      const added = toggleSquad(charId);
+
+      if (squadOnly && !added) {
+        renderGrid();
+      } else {
+        const cardEl = squadBtn.closest('.card');
+        if (cardEl) {
+          cardEl.classList.toggle('is-squad', added);
+          const ribbon = cardEl.querySelector('[data-squad-ribbon]');
+          if (ribbon) ribbon.classList.toggle('is-visible', added);
+        }
+        squadBtn.classList.toggle('active', added);
+        squadBtn.setAttribute('aria-pressed', String(added));
+        squadBtn.innerHTML = `
+          <span class="btn-svg-icon" aria-hidden="true">${added ? UI_ICONS.starFilled : UI_ICONS.star}</span>
+          <span>${added ? 'In My Squad' : 'Active Squad'}</span>
+        `;
+        updateSummary(getVisibleCharacters());
+      }
+
+      showToast({
+        title: added ? 'Added to My Squad' : 'Removed from My Squad',
+        message: added
+          ? `${charName} joined your Active Squad for this route.`
+          : `${charName} removed from your Active Squad.`,
+        tone: added ? 'success' : 'neutral'
+      });
+      return;
+    }
+
+    const trackBtn = e.target.closest('.track-btn');
+    if (!trackBtn) return;
+
+    const charId = trackBtn.dataset.charId;
     const char = routeCharacters.find((c) => c.id === charId);
     const charName = char ? char.name : charId;
     const nowRecruited = toggleTracked('char', charId);
@@ -434,10 +702,10 @@ export async function renderCharactersView(container) {
     if (statusFilter !== 'all') {
       renderGrid();
     } else {
-      const cardEl = btn.closest('.card');
+      const cardEl = trackBtn.closest('.card');
       if (cardEl) cardEl.classList.toggle('is-done', nowRecruited);
-      btn.classList.toggle('active', nowRecruited);
-      btn.textContent = nowRecruited ? '✓ Recruited' : 'Mark Recruited';
+      trackBtn.classList.toggle('active', nowRecruited);
+      trackBtn.textContent = nowRecruited ? '✓ Recruited' : 'Mark Recruited';
       updateSummary(getVisibleCharacters());
     }
 
@@ -460,6 +728,13 @@ export async function renderCharactersView(container) {
     renderGrid();
   });
 
+  squadOnlyBtn.addEventListener('click', () => {
+    squadOnly = !squadOnly;
+    squadOnlyBtn.classList.toggle('active', squadOnly);
+    squadOnlyBtn.setAttribute('aria-pressed', String(squadOnly));
+    renderGrid();
+  });
+
   statusBar.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg-btn');
     if (!btn) return;
@@ -472,4 +747,15 @@ export async function renderCharactersView(container) {
 
   await renderRouteProgress(progressSlot);
   renderGrid();
+
+  // Direct jump focus when navigating from Pale Raven's Perch
+  const targetUnitId = consumeFocusedUnit();
+  if (targetUnitId) {
+    const targetCard = grid.querySelector(`[data-char-card="${targetUnitId}"]`);
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      targetCard.classList.add('is-focused-unit');
+      window.setTimeout(() => targetCard.classList.remove('is-focused-unit'), 2400);
+    }
+  }
 }

@@ -1,22 +1,370 @@
 [
   {
+    "characterId": "cai",
     "character": "Cai",
-    "routes": ["all"],
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
     "conversations": [
-      {
-        "prompt": "Sample topic / question at Dagsion",
-        "bestAnswer": "Optimal dialogue reply to maximize Support with Eshmel"
-      }
+      { "prompt": "What must the world appear like from where you stand?", "bestAnswer": "Gaze intently" },
+      { "prompt": "What does it take to reach adulthood? Everyone seems to face some trial before they get there.", "bestAnswer": "Gaze intently" },
+      { "prompt": "I hear pretty birdsong sometimes. Is that you?", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Will I ever surpass my father with a spear?", "bestAnswer": "Nod" },
+      { "prompt": "Cowardice disgusts me. Still, perhaps that beats growing accustomed to it.", "bestAnswer": "Nod" },
+      { "prompt": "Today's a perfect day for fishing! You wanna come along with me sometime?", "bestAnswer": "Spread your wings" },
+      { "prompt": "Taking a little time to relax now and then feels good, doesn't it?", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Birds move so swiftly. I doubt any attack could catch you!", "bestAnswer": "Spread your wings" },
+      { "prompt": "Playing hide-and-seek with you sounds like it would be great fun!", "bestAnswer": "Flap your wings" },
+      { "prompt": "People sometimes seem able to tell exactly what I'm thinking. Do I give myself away so easily?", "bestAnswer": "Tilt your head" }
     ]
   },
   {
+    "characterId": "dietrich",
+    "character": "Dietrich",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "conversations": [
+      { "prompt": "I detest restraints. And you?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I dislike those who fetter me… They constrain joy and supply boredom.", "bestAnswer": "Spread your wings" },
+      { "prompt": "I am parched. Not my throat, but my soul.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "A sea beast diverted me to this land. Perhaps it was the hand of fate.", "bestAnswer": "Nod" },
+      { "prompt": "I sense in you something profound and menacing. Perhaps Answerer can expose it.", "bestAnswer": "Be intimidating" },
+      { "prompt": "I have slain giant birds. Yet I feel I would enjoy battling you even more.", "bestAnswer": "Be intimidating" },
+      { "prompt": "You show no signs of fear before me. Unusual for a bird.", "bestAnswer": "Gaze intently" }
+    ]
+  },
+  {
+    "characterId": "theodora",
     "character": "Theodora",
+    "faction": "Megaira's Beacon",
     "routes": ["theodora"],
     "conversations": [
-      {
-        "prompt": "Sample route-specific dialogue prompt",
-        "bestAnswer": "Optimal response"
-      }
+      { "prompt": "There is a firm resolve in your eyes not often seen in birds.", "bestAnswer": "Gaze intently" },
+      { "prompt": "In truth, I have no fondness for insects. Do you eat them often?", "bestAnswer": "Tilt your head" },
+      { "prompt": "We see ourselves as indebted to Yu Phas, so we cannot help but afford her the proper reverence.", "bestAnswer": "Nod" },
+      { "prompt": "If I can make this world a place where my people can thrive, I will consider myself satisfied.", "bestAnswer": "Spread your wings" },
+      { "prompt": "As a child, I used to fall asleep listening to bedtime stories and lullabies.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "I yearn to be a queen that Yu Phas and the people of Saramis can take pride in.", "bestAnswer": "Spread your wings" }
+    ]
+  },
+  {
+    "characterId": "leda",
+    "character": "Leda",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "conversations": [
+      { "prompt": "The key to dancing is posture. Slouch, and you'll only give a pitiful performance.", "bestAnswer": "Dance" },
+      { "prompt": "I can't stand snakes. If there was a snake here, you would chase it away, right?", "bestAnswer": "Be intimidating" },
+      { "prompt": "I have considered training my spear technique against you. Surely you can avoid my blows.", "bestAnswer": "Be intimidating" },
+      { "prompt": "As a child of Damascar, I cannot be expected to place my trust in the temples.", "bestAnswer": "Nod" },
+      { "prompt": "Tell me—do prayers truly reach anyone, or do they simply vanish into the wind?", "bestAnswer": "Gaze intently" }
+    ]
+  },
+  {
+    "characterId": "tialla",
+    "character": "Tialla",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "conversations": [
+      { "prompt": "I can see such intelligence in your eyes. I think we could get along!", "bestAnswer": "Gaze intently" },
+      { "prompt": "I like to give everyone cute little names. I hope it's cute anyway. Maybe it's kind of weird?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I love spicy food more than anything. Too bad it always gets eaten up quick. Why is that, I wonder?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I never get tipsy, no matter how many mugs of suds I drink. How about you?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I was born and raised at Lyoshan Fort. If you ever go there, watch out for all the ruffians!", "bestAnswer": "Nod" },
+      { "prompt": "If I think someone's cute, I can't help calling them a fun name. I'm going to call you Li'l Birdie!", "bestAnswer": "Spread your wings" },
+      { "prompt": "Mmm, roasted? Braised? Oh! Sorry, I didn't mean anything by it. You don't look tasty at all!", "bestAnswer": "Be intimidating" }
+    ]
+  },
+  {
+    "characterId": "peter",
+    "character": "Peter",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "conversations": [
+      { "prompt": "I just don't know what to do about these feelings I have for Tialla.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Everyone's fighting. It's scary, but I'm doing my best!", "bestAnswer": "Spread your wings" },
+      { "prompt": "What should I do when I get so scared my legs start shaking and I can't move?", "bestAnswer": "Spread your wings" },
+      { "prompt": "Some animals make all kinds of racket. But you don't do that, do you?", "bestAnswer": "Nod" },
+      { "prompt": "There's a ginji tree not far from here. We should go together and pick some of the fruit!", "bestAnswer": "Spread your wings" },
+      { "prompt": "I had a dream about a beautiful bird… I wonder if it was a friend of yours.", "bestAnswer": "Tilt your head" },
+      { "prompt": "I like clouds. They're so big, and it's neat to see all the shapes they can take.", "bestAnswer": "Spread your wings" },
+      { "prompt": "Taking it easy makes me sleepy… Hey, if I fall asleep, will you wake me up?", "bestAnswer": "Nod" },
+      { "prompt": "It's nice to walk around the forest and listen to all the sounds the animals make, huh?", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "I look at you and… You make me feel like I can face even the most difficult things in life.", "bestAnswer": "Gaze intently" }
+    ]
+  },
+  {
+    "characterId": "ultand",
+    "character": "Ultand",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "conversations": [
+      { "prompt": "I can save money, yes, but I feel like the odds are low that it'll start increasing on its own.", "bestAnswer": "Tilt your head" },
+      { "prompt": "I think this hairstyle is quite lovely. What do you think?", "bestAnswer": "Nod" },
+      { "prompt": "Do you think I'll have a happy family in the future?", "bestAnswer": "Nod" },
+      { "prompt": "I've noticed something interesting. I find just looking at you to be unusually soothing.", "bestAnswer": "Gaze intently" },
+      { "prompt": "I enjoy a good fish dinner, but you can't eat nothing but fish every day, can you?", "bestAnswer": "Tilt your head" },
+      { "prompt": "What do you do when there's someone you like and you want them to notice you?", "bestAnswer": "Spread your wings" },
+      { "prompt": "I could listen to bards sing all day. Their songs are so lovely.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "I feel like sometimes there's just no avoiding snapping at your superiors.", "bestAnswer": "Nod" },
+      { "prompt": "You're so cute! Can I take you home with me?", "bestAnswer": "Be intimidating" },
+      { "prompt": "I've been so exhausted lately. I could really do with some pampering…", "bestAnswer": "Sing a beautiful tune" }
+    ]
+  },
+  {
+    "characterId": "guzran",
+    "character": "Guzran",
+    "faction": "Ribeira Winds",
+    "routes": ["cai"],
+    "conversations": [
+      { "prompt": "All this peace and quiet is making me sleepy. How about you do something to wake me up?", "bestAnswer": "Do a somersault" },
+      { "prompt": "Are you living your life to the fullest? If not, why bother being alive at all!", "bestAnswer": "Spread your wings" },
+      { "prompt": "Ha! A lady socked me real hard a little earlier. That just means she was shy, yeah?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I earned my nickname, Unkillable Guzran, one scar at a time. Pretty cool, right?", "bestAnswer": "Nod" },
+      { "prompt": "I like your determined look. Hey, you know you can count on the Unkillable Guzran, right?", "bestAnswer": "Nod" },
+      { "prompt": "I'm one of the most seasoned mercenaries here! Do I have the look of a battle survivor?", "bestAnswer": "Nod" },
+      { "prompt": "Lots of people got to where they are today because of me. One merc is now imperial inspector!", "bestAnswer": "Tilt your head" },
+      { "prompt": "My advice—make certain you're the one to make the calls in battle. Otherwise, it's a sure way to die.", "bestAnswer": "Nod" },
+      { "prompt": "The truth is—my true form is that of a bird. So I wonder, are you really a person?", "bestAnswer": "Tilt your head" },
+      { "prompt": "There are only so many meals we can eat in our lifetimes. Best to eat what you want, yeah?", "bestAnswer": "Nod" }
+    ]
+  },
+  {
+    "characterId": "fabio",
+    "character": "Fabio",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "conversations": [
+      { "prompt": "I have spent some time with this guise by now. I have, hmm, acclimated to it.", "bestAnswer": "Gaze intently" },
+      { "prompt": "I have feigned the role of a missionary for years, yet these simple beasts do not question it. Amazing.", "bestAnswer": "Tilt your head" }
+    ]
+  },
+  {
+    "characterId": "esmeralda",
+    "character": "Esmeralda",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "conversations": [
+      { "prompt": "I hope my mom's doing OK. If I could fly like you, I'd go see her.", "bestAnswer": "Spread your wings" },
+      { "prompt": "If you're hungry, come find me! I'll slip you some tasty fish!", "bestAnswer": "Spread your wings" },
+      { "prompt": "When I'm all by myself fishing, I like to sing. Just me, the waves, the wind, and my voice.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "My dad taught me everything I know about the sea. I wonder if I'm shaping up to be like him.", "bestAnswer": "Nod" },
+      { "prompt": "All the nobles like to throw flashy parties, or so I hear. What's so great about parties?", "bestAnswer": "Dance" },
+      { "prompt": "What I hate the most are liars. It's not good to deceive people and then laugh about it to yourself.", "bestAnswer": "Nod" },
+      { "prompt": "My mom and dad always said I have pretty eyes. What do you think?", "bestAnswer": "Gaze intently" },
+      { "prompt": "Sometimes the guys in Dagsion turn my head, but… No! Sweetie's the one for me!", "bestAnswer": "Nod" },
+      { "prompt": "You know, you don't smell like other birds. Hold still. Let me check!", "bestAnswer": "Be intimidating" }
+    ]
+  },
+  {
+    "characterId": "mikaela",
+    "character": "Mikaela",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "conversations": [
+      { "prompt": "Just because a mom's marriage failed doesn't mean her daughter will make the same mistake. Right?", "bestAnswer": "Nod" },
+      { "prompt": "I'm not the best singer. I enjoy it, but I can't carry a tune.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Say there's a guy in the tavern causing a fuss and I need to punch him out. Should I avoid the face?", "bestAnswer": "Tilt your head" },
+      { "prompt": "My sister taught me how to cook. She's incredible. One taste and your heart just soars.", "bestAnswer": "Spread your wings" },
+      { "prompt": "I wonder how much strength is in that body. Maybe I should just give you a little squeeze.", "bestAnswer": "Be intimidating" },
+      { "prompt": "Owing debts is no good. As long as they're hanging over you, you can't think straight.", "bestAnswer": "Nod" },
+      { "prompt": "Money is the root of hardship. Not that you need to worry about that!", "bestAnswer": "Tilt your head" },
+      { "prompt": "Be careful out there. If you see someone suspicious, just fly off, quick as you can!", "bestAnswer": "Nod" },
+      { "prompt": "It's good to get strong. That way you're ready when it's time to kick out your good-for-nothing husband!", "bestAnswer": "Spread your wings" }
+    ]
+  },
+  {
+    "characterId": "yang-jie",
+    "character": "Yang Jie",
+    "faction": "House Lamine",
+    "routes": ["dietrich"],
+    "conversations": [
+      { "prompt": "When my body has perished, and I float as a soul, let's frolic in the sky. What do you say?", "bestAnswer": "Spread your wings" },
+      { "prompt": "There is a saying that a bird flown from the coop is truly still close to home. Does that sound right?", "bestAnswer": "Nod" },
+      { "prompt": "To live or die… To be tipsy or sober… These are similar states in a fleeting world. Don't you agree?", "bestAnswer": "Tilt your head" },
+      { "prompt": "Birdsong makes everything better. It pairs especially well with a fine drink. Wouldn't you say?", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "I've heard of a monstrous bird who turned perfectly good wine into poison. I trust that's not you?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I have the odor of hitting the bottles too heavily. Yet you don't mind. Do you enjoy a tipsy drink?", "bestAnswer": "Tilt your head" },
+      { "prompt": "Some say that belief is the same as not thinking. I disagree. Not thinking is entirely different.", "bestAnswer": "Nod" },
+      { "prompt": "Practicing silence was part of my training. How about you give it a try?", "bestAnswer": "Gaze intently" }
+    ]
+  },
+  {
+    "characterId": "bonaventure",
+    "character": "Bonaventure",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "conversations": [
+      { "prompt": "Is it obvious that I take painstaking care of my beard?", "bestAnswer": "Nod" },
+      { "prompt": "Looking at you gives me a sense of déjà vu. Why do you suppose that is?", "bestAnswer": "Gaze intently" },
+      { "prompt": "Of late, I find myself mired in dismal thoughts…", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Surely I do not lecture as much as they say. Do I?", "bestAnswer": "Tilt your head" },
+      { "prompt": "As they listened, the lovely maidens were enchanted by the bard's voice.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Do you believe a bright future awaits Saramis?", "bestAnswer": "Spread your wings" },
+      { "prompt": "I would say I remain sharp despite my age. Wouldn't you agree?", "bestAnswer": "Nod" },
+      { "prompt": "Would a wild and unfettered bird consider it cruel to be captured as a gift for my queen?", "bestAnswer": "Be intimidating" },
+      { "prompt": "One's duties must take precedence over all else. Even if the end result is divorce.", "bestAnswer": "Tilt your head" }
+    ]
+  },
+  {
+    "characterId": "tobias",
+    "character": "Tobias",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "conversations": [
+      { "prompt": "(yawn) I'm in the mood for some shuteye.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Gettin' old doesn't stop a guy from dominating on the battlefield. You know what I'm saying?", "bestAnswer": "Nod" },
+      { "prompt": "Hey, is it a problem to go a few glasses past your limit?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I can still hold my own against anyone half my age!", "bestAnswer": "Spread your wings" },
+      { "prompt": "I like to sing when I work. Puts me in a good mood.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "It happened again! Some folks saw me and crossed the street. Am I really that scary-lookin'?", "bestAnswer": "Gaze intently" },
+      { "prompt": "It's not a bad thing to drink until you fall asleep, is it?", "bestAnswer": "Tilt your head" },
+      { "prompt": "Love a good party! I wish we could have one every day.", "bestAnswer": "Nod" },
+      { "prompt": "Wine, mead, meat, and fish! That's what I call a full meal!", "bestAnswer": "Spread your wings" },
+      { "prompt": "You look like you wouldn't taste so good.", "bestAnswer": "Be intimidating" }
+    ]
+  },
+  {
+    "characterId": "lysander",
+    "character": "Lysander",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "conversations": [
+      { "prompt": "Am I too serious? Sometimes people react to me as if I was nagging them.", "bestAnswer": "Tilt your head" },
+      { "prompt": "Being with you puts me at such ease that I wish I could cage you to take you wherever I go.", "bestAnswer": "Be intimidating" },
+      { "prompt": "Despite the complaints, I have every right to refuse a night's drinking. I don't tolerate alcohol well.", "bestAnswer": "Nod" },
+      { "prompt": "I bet it would feel incredible to fly alongside you in the clouds.", "bestAnswer": "Spread your wings" },
+      { "prompt": "I like gazing at the sky. There's nothing silly about that… right?", "bestAnswer": "Nod" },
+      { "prompt": "I must strive to surpass my father, so I can stand shoulder to shoulder with the brave veterans!", "bestAnswer": "Spread your wings" },
+      { "prompt": "I sometimes find my own inexperience frustrating…", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "I'm considering if I should force myself to visit home. My stepfather and I don't get along very well.", "bestAnswer": "Tilt your head" },
+      { "prompt": "To look at you gives me the same feeling as when I gaze up at the sky.", "bestAnswer": "Flap your wings" }
+    ]
+  },
+  {
+    "characterId": "lilian",
+    "character": "Lilian",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "conversations": [
+      { "prompt": "Do you like sparkly things? Wanna see my gems?", "bestAnswer": "Gaze intently" },
+      { "prompt": "I like counting my savings over and over. Makes me feel like I'm getting closer to my dream.", "bestAnswer": "Tilt your head" },
+      { "prompt": "I'll have to be careful not to shoot you by mistake when I go hunting.", "bestAnswer": "Be intimidating" },
+      { "prompt": "Next time I go hunting, I'll bring back some for you.", "bestAnswer": "Spread your wings" },
+      { "prompt": "Urgh… I wish the day would come that my whole family could live together like we used to.", "bestAnswer": "Gaze intently" },
+      { "prompt": "When I think about what I'll do with all this money I've saved… that's gonna be a great day.", "bestAnswer": "Nod" },
+      { "prompt": "When I've been working nonstop, sometimes a breather does me a world of good.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Working for someone who doesn't trust you isn't too bad. The money's nice, at least.", "bestAnswer": "Nod" },
+      { "prompt": "Would it be coldhearted of me to say that money's more important to me than trust?", "bestAnswer": "Tilt your head" }
+    ]
+  },
+  {
+    "characterId": "sofia",
+    "character": "Sofia",
+    "faction": "Megaira's Beacon",
+    "routes": ["theodora"],
+    "conversations": [
+      { "prompt": "Be careful not to get too near me when I'm really hungry. You do look delicious, I'm sorry to say.", "bestAnswer": "Gaze intently" },
+      { "prompt": "Don't you think Lord Solel is wonderful? He's so kind, amazing, and just plain great!", "bestAnswer": "Nod" },
+      { "prompt": "I grew up enjoying food at my dad's feasts with his friends. If I have a big party like that, want to come?", "bestAnswer": "Spread your wings" },
+      { "prompt": "I have a VERY healthy appetite. The pay I get from the temple can't cover my meals. Tragic, right?", "bestAnswer": "Sing softly" },
+      { "prompt": "I like to give everyone cute little names. I hope it's cute anyway. Maybe it's kind of weird?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I love spicy food more than anything. Too bad it always gets eaten up quick. Why is that, I wonder?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I never get tipsy, no matter how many mugs of suds I drink. How about you?", "bestAnswer": "Tilt your head" },
+      { "prompt": "I was born and raised at Lyoshan Fort. If you ever go there, watch out for all the ruffians!", "bestAnswer": "Nod" }
+    ]
+  },
+  {
+    "characterId": "buccar",
+    "character": "Buccar",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "conversations": [
+      { "prompt": "The older I get, the more I find to grumble about. Perhaps I should work on that.", "bestAnswer": "Tilt your head" },
+      { "prompt": "You're tenacious. If you were human, I'd want to train you as a knight.", "bestAnswer": "Spread your wings" },
+      { "prompt": "Most my age have had romantic relationships—I've only had loyalty to my lord. But that's fine, right?", "bestAnswer": "Nod" },
+      { "prompt": "When I lived in Cydonia, I tutored youths in combat. Would you like me to teach you some martial arts?", "bestAnswer": "Do a somersault" },
+      { "prompt": "Milady's heart is consumed with a desire for revenge. What I would do to free her from it…", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Any scar you get in your lord's service is a badge of honor. Mine is handsome, don't you think?", "bestAnswer": "Nod" },
+      { "prompt": "It's strange to see a bird with such conviction in its eyes.", "bestAnswer": "Gaze intently" },
+      { "prompt": "Let's say an enemy attacked while your charge stood behind you. What would you do?", "bestAnswer": "Be intimidating" },
+      { "prompt": "When we were in hiding, I did all the cooking. Would you like me to make you something?", "bestAnswer": "Nod" }
+    ]
+  },
+  {
+    "characterId": "sirocco",
+    "character": "Sirocco",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "conversations": [
+      { "prompt": "I detest shabby men. The sight of them sours my spirits. Is there something you similarly loathe?", "bestAnswer": "Nod" },
+      { "prompt": "I'm envied by most men. Not that it's any wonder why. I mean, have you looked at me?", "bestAnswer": "Gaze intently" },
+      { "prompt": "It was during a hailstorm that I was left at Kalla's temple. So when you see hail, think of me.", "bestAnswer": "Nod" },
+      { "prompt": "A bird's instrument is its chirp, but I'm no less skilled with my own. Would you like to hear?", "bestAnswer": "Nod" },
+      { "prompt": "Considering my own skill in music, I thought we might enjoy playing a song together. What say you?", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "I am confident in my memory. No doubt I could recognize you amidst a flock of winged creatures.", "bestAnswer": "Spread your wings" },
+      { "prompt": "Kalla is too resplendent for words. You ought to admire for yourself what a marvel she is.", "bestAnswer": "Gaze intently" },
+      { "prompt": "One must see the world in all its contours to melt others' hearts as I do.", "bestAnswer": "Gaze intently" }
+    ]
+  },
+  {
+    "characterId": "mu",
+    "character": "Mu",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "conversations": [
+      { "prompt": "I don't know where my dad is now. Hope he's eating and stuff.", "bestAnswer": "Tilt your head" },
+      { "prompt": "I'm pretty knowledgeable about medicinal herbs. If you ever get injured, I'll fix you up!", "bestAnswer": "Nod" },
+      { "prompt": "My mom loves singing, and she's AWFUL at it. You seem like a good singer, though, right?", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Sirocco's so great—I just really wish he didn't spend all his time womanizing.", "bestAnswer": "Nod" },
+      { "prompt": "Wanna try my cooking sometimes? No one else will eat it.", "bestAnswer": "Nod timidly" },
+      { "prompt": "You have kind eyes. Looking at them really makes me feel better.", "bestAnswer": "Gaze intently" },
+      { "prompt": "Everyone treats me like a kid. I wonder if that'll ever change.", "bestAnswer": "Spread your wings" },
+      { "prompt": "I didn't think I had much in common with my mom, but maybe she's where I got my pushiness.", "bestAnswer": "Tilt your head" },
+      { "prompt": "I want to help people when they're in trouble. But I gotta get way stronger to do that!", "bestAnswer": "Spread your wings" },
+      { "prompt": "Back when Mom still lived at home, she'd train me! Wanna give that a shot?", "bestAnswer": "Be intimidating" }
+    ]
+  },
+  {
+    "characterId": "olympia",
+    "character": "Olympia",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "conversations": [
+      { "prompt": "I was recognized as the Blue Rose of Caelus. Would you like to hear me play?", "bestAnswer": "Spread your wings" },
+      { "prompt": "I will best Leilidahna one day, I swear it. And I hope you'll cheer me on!", "bestAnswer": "Spread your wings" },
+      { "prompt": "Kalla is so lovely! I imagine you'd fall in love with her at first sight.", "bestAnswer": "Nod" },
+      { "prompt": "In either music or dance, one missed day of practice costs you some skill. Never neglect your studies!", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Oh dear, my handicraft turned out poorly again. I understand not why my artistic talent is failing me.", "bestAnswer": "Tilt your head" },
+      { "prompt": "Listening to music played by another, I can sometimes feel their emotions. Do you share this?", "bestAnswer": "Nod" },
+      { "prompt": "I have the greatest confidence in my singing. And yourself?", "bestAnswer": "Sing softly" },
+      { "prompt": "Shall I compose a poem about you? If so, I'll do all I can to make sure it pleases you…", "bestAnswer": "Do a somersault" }
+    ]
+  },
+  {
+    "characterId": "catania",
+    "character": "Catania",
+    "faction": "Rose Tempest",
+    "routes": ["leda"],
+    "conversations": [
+      { "prompt": "Caring for one's personal appearance is crucial. Are you taking good care of yourself?", "bestAnswer": "Spread your wings" },
+      { "prompt": "I keep hearing about people getting married… Where is my ideal partner? I've been searching!", "bestAnswer": "Sing softly" },
+      { "prompt": "Always conduct yourself well, or it reflects badly on your lord. Keep that in mind if you serve someone.", "bestAnswer": "Nod" },
+      { "prompt": "I can tell if a bird's singing voice is truly beautiful or not. Is your song of sterling quality?", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "If you value top quality, you develop an eye for it. And I am a sterling knight, you know.", "bestAnswer": "Gaze intently" },
+      { "prompt": "My pockets are getting emptier, and so is my stomach. Maybe I'll just eat some bird food here…", "bestAnswer": "Be intimidating" },
+      { "prompt": "I used to serve a noble. But a terrible incident led to his downfall. Very regrettable…", "bestAnswer": "Sing softly" },
+      { "prompt": "My pegasus has a refined palate and kicks away any food that's not up to par. It's bad behavior.", "bestAnswer": "Sing softly" }
+    ]
+  },
+  {
+    "characterId": "seteth",
+    "character": "Seteth",
+    "faction": "Salvation Arc",
+    "routes": ["all"],
+    "conversations": [
+      { "prompt": "I enjoy writing fables. Are there any tales shared among birds? I'd love to hear them.", "bestAnswer": "Sing a beautiful tune" },
+      { "prompt": "Care to join me fishing? It's nice to spend time idly, casting a fishing line.", "bestAnswer": "Spread your wings" },
+      { "prompt": "Your white appearance reminds me of someone very close to me. I'd like a closer look.", "bestAnswer": "Spread your wings" }
     ]
   }
 ]
