@@ -1,7 +1,19 @@
 const ROUTE_KEY = 'fefw_selected_route';
 
+const ROUTE_LABELS = {
+  all: 'Todas as Rotas',
+  cai: 'Rota de Cai',
+  dietrich: 'Rota de Dietrich',
+  theodora: 'Rota de Theodora',
+  leda: 'Rota de Leda'
+};
+
 export function getSelectedRoute() {
   return localStorage.getItem(ROUTE_KEY) || 'all';
+}
+
+export function getRouteLabel(route = getSelectedRoute()) {
+  return ROUTE_LABELS[route] || route;
 }
 
 export function applyRouteTheme(route = getSelectedRoute()) {
@@ -42,5 +54,10 @@ export function toggleTracked(category, id) {
   const key = `${category}:${id}`;
   data[key] = !data[key];
   localStorage.setItem(getProgressKey(), JSON.stringify(data));
+  window.dispatchEvent(
+    new CustomEvent('progresschange', {
+      detail: { category, id, value: data[key] }
+    })
+  );
   return data[key];
 }
